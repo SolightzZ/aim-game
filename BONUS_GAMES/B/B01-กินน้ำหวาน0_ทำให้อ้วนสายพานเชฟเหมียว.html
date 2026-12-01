@@ -1,0 +1,2123 @@
+<!doctype html>
+<html lang="th">
+   <head>
+      <meta charset="UTF-8" />
+      <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+      <title>กินน้ำหวานสูตรน้ำตาล 0% ทำให้อ้วน — สายพานสุขภาพของเชฟเหมียว</title>
+
+      <!-- Google Fonts (Prompt) for crisp Thai legibility -->
+      <link rel="preconnect" href="https://fonts.googleapis.com" />
+      <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+      <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@500;700;800;900&display=swap" rel="stylesheet" />
+
+      <!-- External Libraries: Tailwind CSS, Lucide Icons, Tone.js (Audio), Canvas Confetti -->
+      <script src="https://cdn.tailwindcss.com"></script>
+      <script src="https://unpkg.com/lucide@latest"></script>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+
+      <!-- Tailwind Theme Configuration -->
+      <script>
+         tailwind.config = {
+            theme: {
+               extend: {
+                  fontFamily: {
+                     sans: ['Prompt', 'Segoe UI', 'Tahoma', 'sans-serif'],
+                  },
+                  colors: {
+                     wall: 'var(--bg-wall)',
+                     counter: 'var(--bg-counter)',
+                     counterEdge: 'var(--bg-counter-edge)',
+                     signboard: 'var(--bg-signboard)',
+                     signBorder: 'var(--border-signboard)',
+                     ink: 'var(--ink-dark)',
+                     inkMuted: 'var(--ink-muted)',
+                     belt: 'var(--belt-surface)',
+                     cardboard: 'var(--cardboard)',
+                     cardboardDark: 'var(--cardboard-dark)',
+                     tape: 'var(--tape-blue)',
+                     tray: 'var(--tray-bg)',
+                  },
+                  boxShadow: {
+                     comic: '0 5px 0 var(--ink-dark)',
+                     'comic-sm': '0 3px 0 var(--ink-dark)',
+                     'comic-lg': '0 9px 0 var(--ink-dark)',
+                  },
+               },
+            },
+         };
+      </script>
+
+      <style>
+         /* =========================================================================
+         THEME TOKENS, ACCESSIBILITY MODES & ESSENTIAL KEYFRAMES
+         ========================================================================= */
+         :root {
+            --bg-wall: #faf7f2;
+            --bg-tile-line: #e6dfd3;
+            --bg-counter: #f3e2c7;
+            --bg-counter-edge: #dfc39d;
+            --bg-signboard: #e0f2fe;
+            --border-signboard: #38bdf8;
+            --ink-dark: #26211d;
+            --ink-muted: #5c534a;
+            --belt-surface: #3f464e;
+            --belt-stripe: #555e68;
+            --cardboard: #c69863;
+            --cardboard-dark: #a57846;
+            --tape-blue: #38bdf8;
+            --tray-bg: #ffffff;
+            --sign-scale: 1;
+            --filter-mode: none;
+         }
+
+         body.high-contrast {
+            --bg-wall: #0a0a0a;
+            --bg-tile-line: #262626;
+            --bg-counter: #171717;
+            --bg-counter-edge: #facc15;
+            --bg-signboard: #000000;
+            --border-signboard: #facc15;
+            --ink-dark: #ffffff;
+            --ink-muted: #fde047;
+            --belt-surface: #111827;
+            --belt-stripe: #facc15;
+            --cardboard: #000000;
+            --cardboard-dark: #facc15;
+            --tape-blue: #00ffff;
+            --tray-bg: #000000;
+         }
+
+         body.sensory-calm {
+            --filter-mode: saturate(0.68) contrast(0.94);
+            --bg-wall: #f3f1ed;
+            --bg-signboard: #e6eef2;
+            --border-signboard: #7ca5b8;
+         }
+
+         body.focus-mode .bg-animated,
+         body.focus-mode #chef-whiskers-container.chef-inspecting,
+         body.focus-mode #chef-yum-effects {
+            animation: none !important;
+         }
+
+         body.hide-numbers .tray-num-badge {
+            display: none;
+         }
+
+         body.high-contrast .lobby-surface {
+            background-color: #0a0a0a !important;
+            border-color: #facc15 !important;
+            color: #ffffff !important;
+         }
+
+         html,
+         body {
+            filter: var(--filter-mode);
+            -webkit-tap-highlight-color: transparent;
+            user-select: none;
+         }
+
+         #game-app {
+            background-color: var(--bg-wall);
+            background-image: linear-gradient(to right, var(--bg-tile-line) 2px, transparent 2px), linear-gradient(to bottom, var(--bg-tile-line) 2px, transparent 2px);
+            background-size: 64px 42px;
+         }
+
+         #belt-stripes {
+            background-image: repeating-linear-gradient(-55deg, transparent 0px, transparent 31.458px, var(--belt-stripe) 31.458px, var(--belt-stripe) 52.43px);
+            transform: translate3d(-64px, 0, 0);
+            will-change: transform;
+         }
+
+         #recipe-signboard-wrap {
+            transform: scale(var(--sign-scale));
+            transform-origin: top center;
+         }
+
+         .a11y-icon-tile[aria-pressed='true'] {
+            background-color: #dcfce7;
+            border-color: #16a34a;
+         }
+
+         .a11y-icon-tile[aria-pressed='true'] .tile-state-pill {
+            background-color: #22c55e;
+            color: #ffffff;
+         }
+
+         .speed-chip.selected {
+            background-color: #38bdf8;
+            color: #ffffff;
+         }
+
+         .btn-undo-attention {
+            background-color: #0284c7 !important;
+            animation: undoPulse 0.9s ease-in-out infinite alternate;
+         }
+
+         /* Mascot & Feedback Micro-Animations */
+         #chef-whiskers-container {
+            animation: chefIdleBob 2.8s ease-in-out infinite;
+         }
+         #chef-whiskers-container.chef-happy {
+            animation: chefJump 0.55s ease infinite alternate;
+         }
+         #chef-whiskers-container.chef-oops {
+            animation: chefTilt 0.45s ease;
+         }
+         #chef-whiskers-container.chef-inspecting {
+            animation: chefInspectBob 0.52s ease-in-out infinite alternate;
+         }
+         #chef-lens-arm {
+            transform-origin: 54px 175px;
+            animation: chefLensWave 0.65s ease-in-out infinite alternate;
+         }
+         #chef-yum-effects {
+            animation: yumFloat 0.9s ease-in-out infinite alternate;
+         }
+         .sign-error-flash {
+            animation: signShake 0.4s ease;
+            background-color: #fee2e2 !important;
+         }
+         .plate-pop {
+            animation: plateBump 0.22s ease;
+         }
+         .tutorial-finger-tap {
+            animation: pointerTap 0.9s ease-in-out infinite;
+         }
+         body.focus-mode .tutorial-finger-tap {
+            animation: none !important;
+         }
+
+         @keyframes undoPulse {
+            0% {
+               transform: scale(1);
+            }
+            100% {
+               transform: scale(1.1);
+            }
+         }
+         @keyframes pointerTap {
+            0%,
+            100% {
+               transform: translate(0, 0) scale(1);
+            }
+            50% {
+               transform: translate(-6px, -8px) scale(0.9);
+            }
+         }
+         @keyframes chefIdleBob {
+            0%,
+            100% {
+               transform: translateY(0) rotate(0deg);
+            }
+            50% {
+               transform: translateY(-4px) rotate(1deg);
+            }
+         }
+         @keyframes chefJump {
+            0% {
+               transform: translateY(0) scale(1);
+            }
+            100% {
+               transform: translateY(-16px) scale(1.04);
+            }
+         }
+         @keyframes chefInspectBob {
+            0% {
+               transform: translateY(0) rotate(-2deg) scale(1);
+            }
+            100% {
+               transform: translateY(-6px) rotate(3deg) scale(1.04);
+            }
+         }
+         @keyframes chefLensWave {
+            0% {
+               transform: rotate(8deg) translateY(4px);
+            }
+            100% {
+               transform: rotate(-12deg) translateY(-6px);
+            }
+         }
+         @keyframes yumFloat {
+            0% {
+               transform: translateY(2px);
+               opacity: 0.75;
+            }
+            100% {
+               transform: translateY(-7px);
+               opacity: 1;
+            }
+         }
+         @keyframes chefTilt {
+            0%,
+            100% {
+               transform: rotate(0deg);
+            }
+            30% {
+               transform: rotate(-7deg);
+            }
+            70% {
+               transform: rotate(5deg);
+            }
+         }
+         @keyframes signShake {
+            0%,
+            100% {
+               transform: translateX(0);
+            }
+            25% {
+               transform: translateX(-8px);
+            }
+            50% {
+               transform: translateX(8px);
+            }
+            75% {
+               transform: translateX(-5px);
+            }
+         }
+         @keyframes plateBump {
+            0%,
+            100% {
+               transform: translate3d(var(--plate-x, 100px), 0, 0) scale(1);
+            }
+            50% {
+               transform: translate3d(var(--plate-x, 100px), 0, 0) scale(1.07, 0.94);
+            }
+         }
+      </style>
+   </head>
+
+   <body class="m-0 p-0 w-screen h-screen overflow-hidden font-sans text-ink">
+      <div
+         id="game-app"
+         role="application"
+         aria-label="เกมสายพานเรียนรู้สุขภาพ: กินน้ำหวานสูตรน้ำตาล 0% ทำให้อ้วน"
+         class="relative w-screen h-screen flex flex-col justify-between overflow-hidden transition-opacity duration-200">
+         <!-- =====================================================================
+           BACKGROUND HEALTH LAB & SUNSHINE PROPS
+           ===================================================================== -->
+         <svg id="kitchen-backdrop" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="absolute inset-0 w-full h-full pointer-events-none z-[1]">
+            <!-- Left: Water Cooler / Hydration Dispenser -->
+            <g opacity="0.72">
+               <rect x="52" y="345" width="140" height="165" rx="16" fill="#E2E8F0" stroke="#94A3B8" stroke-width="4" />
+               <rect x="76" y="220" width="92" height="125" rx="22" fill="#BAE6FD" stroke="#38BDF8" stroke-width="4" />
+               <path d="M80 275 Q122 265 164 275 V338 H80 Z" fill="#7DD3FC" opacity="0.75" />
+               <rect x="98" y="370" width="48" height="58" rx="8" fill="#CBD5E1" stroke="#94A3B8" stroke-width="3" />
+               <circle cx="110" cy="360" r="6" fill="#38BDF8" />
+               <circle cx="134" cy="360" r="6" fill="#EF4444" />
+            </g>
+
+            <!-- Center-Left: Hanging Nutrition Chart -->
+            <g opacity="0.62">
+               <line x1="295" y1="0" x2="295" y2="155" stroke="#94A3B8" stroke-width="4" />
+               <rect x="235" y="155" width="120" height="90" rx="14" fill="#FEF9C3" stroke="#94A3B8" stroke-width="4" />
+               <text x="295" y="195" text-anchor="middle" font-size="22" font-weight="900" fill="#64748B">0% SUGAR</text>
+               <text x="295" y="225" text-anchor="middle" font-size="16" font-weight="800" fill="#94A3B8">VS น้ำเปล่า</text>
+            </g>
+
+            <!-- Right: Window with Bright Sun -->
+            <g opacity="0.72">
+               <rect x="1125" y="140" width="215" height="190" rx="18" fill="#E0F2FE" stroke="#94A3B8" stroke-width="4" />
+               <circle cx="1275" cy="205" r="34" fill="#FDE047" stroke="#FACC15" stroke-width="4" />
+               <line x1="1275" y1="156" x2="1275" y2="164" stroke="#FACC15" stroke-width="4" stroke-linecap="round" />
+               <line x1="1275" y1="246" x2="1275" y2="254" stroke="#FACC15" stroke-width="4" stroke-linecap="round" />
+               <line x1="1226" y1="205" x2="1234" y2="205" stroke="#FACC15" stroke-width="4" stroke-linecap="round" />
+               <line x1="1316" y1="205" x2="1324" y2="205" stroke="#FACC15" stroke-width="4" stroke-linecap="round" />
+               <line x1="1232" y1="140" x2="1232" y2="330" stroke="#94A3B8" stroke-width="4" />
+               <line x1="1125" y1="235" x2="1340" y2="235" stroke="#94A3B8" stroke-width="4" />
+            </g>
+         </svg>
+
+         <!-- =====================================================================
+           TOP HUD: HOME, UNDO, VISUAL CAUSE-AND-EFFECT SIGNBOARD, SETTINGS
+           ===================================================================== -->
+         <header id="top-hud" class="relative z-20 flex items-start justify-between px-3 sm:px-6 pt-2 sm:pt-3.5 gap-2.5 pointer-events-none">
+            <div class="flex items-center gap-2.5 pointer-events-auto">
+               <button
+                  id="btn-home"
+                  type="button"
+                  aria-label="กลับหน้าเลือกด่าน (Home)"
+                  class="w-12 h-12 sm:w-14 sm:h-14 rounded-full border-[3.5px] border-ink bg-yellow-400 text-slate-900 flex items-center justify-center shadow-comic hover:-translate-y-0.5 active:translate-y-1 transition-transform">
+                  <i data-lucide="home" class="w-6 h-6 sm:w-7 sm:h-7 stroke-[2.7]"></i>
+               </button>
+
+               <button
+                  id="btn-undo"
+                  type="button"
+                  disabled
+                  aria-label="หยิบรายการล่าสุดออก (Backspace)"
+                  class="relative w-12 h-12 sm:w-14 sm:h-14 rounded-full border-[3.5px] border-ink bg-slate-600 text-white flex items-center justify-center shadow-comic hover:-translate-y-0.5 active:translate-y-1 disabled:opacity-40 disabled:cursor-not-allowed disabled:transform-none transition-transform">
+                  <i data-lucide="undo-2" class="w-6 h-6 sm:w-7 sm:h-7 stroke-[2.7]"></i>
+                  <span class="absolute -bottom-2 bg-ink text-white text-[10px] font-extrabold px-1.5 py-0.5 rounded-md">⌫</span>
+               </button>
+            </div>
+
+            <!-- Visual Sequence Signboard -->
+            <div id="recipe-signboard-wrap" class="pointer-events-auto flex flex-col items-center max-w-[72vw] transition-transform duration-200">
+               <div class="w-2/3 h-3 flex justify-between px-4" aria-hidden="true">
+                  <div class="w-2 h-3.5 bg-slate-400 border-x-2 border-ink"></div>
+                  <div class="w-2 h-3.5 bg-slate-400 border-x-2 border-ink"></div>
+               </div>
+
+               <div
+                  id="recipe-signboard"
+                  role="region"
+                  aria-label="ป้ายโจทย์ลำดับความรู้สุขภาพ"
+                  class="bg-signboard border-4 border-ink rounded-[22px] px-3 sm:px-5 py-2 sm:py-2.5 shadow-comic flex flex-col items-center gap-1.5 min-w-[230px] sm:min-w-[380px] md:min-w-[520px] transition-colors">
+                  <div class="w-full flex items-center justify-between gap-2 text-xs sm:text-sm font-extrabold text-ink">
+                     <span id="sign-order-label" class="bg-sky-600 text-white px-2.5 py-0.5 rounded-full text-[11px] sm:text-xs whitespace-nowrap">ด่านที่ 1 / 5</span>
+                     <span id="sign-order-title" class="truncate text-center">รู้จักน้ำอัดลมและก๊าซ CO₂</span>
+                     <button
+                        id="btn-speak-order"
+                        type="button"
+                        aria-label="ฟังเสียงอ่านโจทย์"
+                        class="bg-white border-2 border-ink rounded-full px-2.5 py-0.5 inline-flex items-center gap-1 text-xs font-extrabold text-slate-900 whitespace-nowrap hover:bg-sky-50 active:translate-y-0.5 transition-transform">
+                        <i data-lucide="volume-2" class="w-3.5 h-3.5 text-sky-600 stroke-[2.6]"></i>
+                        <span>ฟัง</span>
+                     </button>
+                  </div>
+                  <div id="sign-sequence-row" class="flex items-center justify-center flex-wrap gap-1.5 sm:gap-2.5"></div>
+               </div>
+            </div>
+
+            <div class="flex items-center gap-2.5 pointer-events-auto">
+               <button
+                  id="btn-settings"
+                  type="button"
+                  aria-label="ตั้งค่าการเข้าถึง (Settings)"
+                  class="w-12 h-12 sm:w-14 sm:h-14 rounded-full border-[3.5px] border-ink bg-red-500 text-white flex items-center justify-center shadow-comic hover:-translate-y-0.5 active:translate-y-1 transition-transform">
+                  <i data-lucide="settings" class="w-6 h-6 sm:w-7 sm:h-7 stroke-[2.7]"></i>
+               </button>
+            </div>
+         </header>
+
+         <!-- =====================================================================
+           MIDDLE STAGE: CHEF WHISKERS + CONVEYOR BELT + SPEED GAUGE
+           ===================================================================== -->
+         <main id="conveyor-stage" class="relative z-10 flex-1 flex flex-col justify-end w-full min-h-[175px]">
+            <!-- Visual Sound & Health Fact Banner -->
+            <div
+               id="visual-cue-banner"
+               role="status"
+               aria-live="polite"
+               class="absolute top-1 left-1/2 -translate-x-1/2 z-30 bg-white border-[3px] border-ink rounded-2xl px-4 py-1.5 flex items-center gap-2 text-xs sm:text-sm font-extrabold text-slate-900 shadow-comic-sm opacity-0 pointer-events-none transition-all duration-200 max-w-[90vw] text-center">
+               <span id="cue-icon" class="shrink-0 flex items-center" aria-hidden="true"></span>
+               <span id="cue-text">พร้อมเรียนรู้เรื่องน้ำหวาน 0% แล้ว!</span>
+            </div>
+
+            <!-- Chef Whiskers Mascot -->
+            <div
+               id="chef-whiskers-container"
+               aria-hidden="true"
+               class="absolute right-3 sm:right-12 md:right-20 bottom-[82px] sm:bottom-[104px] w-[108px] sm:w-[145px] md:w-[170px] h-[122px] sm:h-[162px] md:h-[190px] z-[6] pointer-events-none origin-bottom"></div>
+
+            <!-- Conveyor Belt & Moving Analysis Tray -->
+            <div id="belt-assembly" class="relative w-full h-[88px] sm:h-[112px] z-[12] flex flex-col justify-end">
+               <div id="plate-track" class="absolute inset-x-0 bottom-[44px] sm:bottom-[58px] h-[155px] pointer-events-none z-[15]">
+                  <div
+                     id="moving-plate-group"
+                     style="transform: translate3d(100px, 0, 0)"
+                     class="absolute bottom-0 left-0 w-[230px] h-[150px] will-change-transform flex flex-col items-center justify-end">
+                     <svg viewBox="0 0 240 155" width="230" height="145" aria-label="ถาดทดลองสุขภาพบนสายพาน">
+                        <rect x="14" y="124" width="212" height="22" rx="11" fill="#CBD5E1" stroke="#26211D" stroke-width="3.2" />
+                        <rect x="18" y="119" width="204" height="18" rx="9" fill="#FFFFFF" stroke="#26211D" stroke-width="3" />
+                        <rect x="34" y="124" width="172" height="8" rx="4" fill="#E0F2FE" />
+                        <g id="plate-food-layers"></g>
+                     </svg>
+                  </div>
+               </div>
+
+               <div class="h-3.5 w-full bg-cardboard border-t-[3px] border-b-[2.5px] border-ink"></div>
+               <div class="h-9 sm:h-11 w-full bg-belt border-b-[3px] border-ink relative overflow-hidden">
+                  <div id="belt-stripes" class="bg-animated absolute inset-y-0 -left-16 -right-16"></div>
+               </div>
+               <div class="h-7 sm:h-9 w-full bg-cardboardDark border-b-[3.5px] border-ink flex items-center justify-around">
+                  <div class="w-11 h-[112%] bg-tape border-x-[2.5px] border-ink opacity-90 -rotate-3"></div>
+                  <div class="w-11 h-[112%] bg-tape border-x-[2.5px] border-ink opacity-90 rotate-3"></div>
+                  <div class="w-11 h-[112%] bg-tape border-x-[2.5px] border-ink opacity-90 -rotate-3"></div>
+                  <div class="w-11 h-[112%] bg-tape border-x-[2.5px] border-ink opacity-90 rotate-3"></div>
+                  <div class="w-11 h-[112%] bg-tape border-x-[2.5px] border-ink opacity-90 -rotate-3"></div>
+               </div>
+
+               <!-- 3-Color Speed Gauge + Play/Pause Button -->
+               <div
+                  id="speed-gauge-widget"
+                  role="group"
+                  aria-label="แผงควบคุมความเร็วสายพาน"
+                  class="absolute left-2.5 sm:left-8 bottom-3.5 sm:bottom-5 w-[126px] sm:w-[156px] h-[80px] sm:h-[100px] z-25 pointer-events-auto">
+                  <svg viewBox="0 0 180 112" class="w-full h-full">
+                     <path d="M 12 98 A 78 78 0 0 1 168 98 Z" fill="#C69863" stroke="#26211D" stroke-width="4.5" stroke-linejoin="round" />
+                     <path
+                        id="gauge-zone-slow"
+                        class="gauge-sector cursor-pointer hover:brightness-110"
+                        data-speed-mode="slow"
+                        role="button"
+                        tabindex="0"
+                        aria-label="ความเร็วช้า (สีแดง)"
+                        d="M 24 98 A 66 66 0 0 1 57 41 L 90 98 Z"
+                        fill="#EF4444"
+                        stroke="#26211D"
+                        stroke-width="3" />
+                     <path
+                        id="gauge-zone-normal"
+                        class="gauge-sector cursor-pointer hover:brightness-110"
+                        data-speed-mode="normal"
+                        role="button"
+                        tabindex="0"
+                        aria-label="ความเร็วปานกลาง (สีเหลือง)"
+                        d="M 57 41 A 66 66 0 0 1 123 41 L 90 98 Z"
+                        fill="#FACC15"
+                        stroke="#26211D"
+                        stroke-width="3" />
+                     <path
+                        id="gauge-zone-fast"
+                        class="gauge-sector cursor-pointer hover:brightness-110"
+                        data-speed-mode="fast"
+                        role="button"
+                        tabindex="0"
+                        aria-label="ความเร็วเร็ว (สีเขียว)"
+                        d="M 123 41 A 66 66 0 0 1 156 98 L 90 98 Z"
+                        fill="#22C55E"
+                        stroke="#26211D"
+                        stroke-width="3" />
+                     <g id="gauge-needle" transform="rotate(0 90 98)" class="pointer-events-none transition-transform duration-300">
+                        <polygon points="86,98 94,98 90,34" fill="#26211D" />
+                     </g>
+                  </svg>
+                  <button
+                     id="btn-belt-toggle"
+                     type="button"
+                     aria-label="หยุดหรือเดินสายพาน (Spacebar)"
+                     class="absolute left-1/2 bottom-1.5 -translate-x-1/2 w-10 h-10 sm:w-12 sm:h-12 rounded-full bg-sky-500 text-white border-[3.5px] border-ink shadow-comic-sm flex items-center justify-center hover:scale-105 active:translate-y-0.5 transition-transform">
+                     <span id="icon-belt-pause"><i data-lucide="pause" class="w-5 h-5 fill-white"></i></span>
+                     <span id="icon-belt-play" class="hidden"><i data-lucide="play" class="w-5 h-5 fill-white ml-0.5"></i></span>
+                  </button>
+               </div>
+            </div>
+         </main>
+
+         <!-- =====================================================================
+           BOTTOM COUNTERTOP: 9-ITEM HEALTH LAB TRAY + VERTICAL 3-STAR PROGRESS GAUGE
+           ===================================================================== -->
+         <section
+            id="countertop-area"
+            aria-label="แผงบัตรภาพเรียนรู้สุขภาพ 9 รายการ"
+            class="relative z-[18] bg-counter border-t-4 border-counterEdge px-2.5 sm:px-6 py-2.5 sm:py-3.5 flex items-stretch justify-between gap-2.5 sm:gap-4 min-h-[195px] sm:min-h-[245px]">
+            <div id="prep-station" class="flex-1 flex flex-col justify-center gap-2 sm:gap-3 max-w-[calc(100%-78px)] sm:max-w-[calc(100%-92px)]">
+               <div id="tray-row-top" class="grid grid-cols-4 gap-1.5 sm:gap-3 justify-center max-w-[620px] w-full mx-auto"></div>
+               <div id="tray-row-bottom" class="grid grid-cols-5 gap-1.5 sm:gap-3 justify-center max-w-[740px] w-full mx-auto"></div>
+            </div>
+
+            <aside
+               id="star-progress-widget"
+               aria-label="ความคืบหน้าดาวและลำดับด่าน"
+               class="w-[68px] sm:w-[82px] flex flex-col items-center justify-between bg-amber-50 border-[3.5px] border-ink rounded-2xl p-1.5 sm:p-2 shadow-comic">
+               <div class="relative w-6 flex-1 min-h-[105px] bg-slate-200 border-[3px] border-ink rounded-full flex flex-col justify-end my-1">
+                  <div id="star-tube-fill" class="w-full h-0 bg-gradient-to-t from-amber-500 to-yellow-400 rounded-full transition-all duration-500"></div>
+                  <div id="star-marker-3" class="absolute left-1/2 -translate-x-1/2 translate-y-1/2 w-8 h-8 flex items-center justify-center transition-transform" style="bottom: 92%"></div>
+                  <div id="star-marker-2" class="absolute left-1/2 -translate-x-1/2 translate-y-1/2 w-8 h-8 flex items-center justify-center transition-transform" style="bottom: 54%"></div>
+                  <div id="star-marker-1" class="absolute left-1/2 -translate-x-1/2 translate-y-1/2 w-8 h-8 flex items-center justify-center transition-transform" style="bottom: 18%"></div>
+               </div>
+               <div id="order-counter-badge" class="bg-ink text-white text-xs sm:text-sm font-black py-1 px-1.5 rounded-xl text-center w-full">1 / 5</div>
+            </aside>
+         </section>
+
+         <!-- =====================================================================
+           MODAL 1: CLEAN 5-STAGE SELECTOR (ICON + TEXT ONLY, 1-TAP TO PLAY)
+           ===================================================================== -->
+         <div
+            id="modal-start"
+            role="dialog"
+            aria-modal="true"
+            aria-label="เลือกด่านเรียนรู้ 1 ถึง 5"
+            class="fixed inset-0 z-[100] bg-wall/90 backdrop-blur-sm flex items-center justify-center p-3 sm:p-5 overflow-y-auto">
+            <div class="lobby-surface w-full max-w-[960px] bg-white border-[4px] border-ink rounded-[30px] p-4 sm:p-6 shadow-comic-lg">
+               <div id="start-order-grid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3 sm:gap-4" aria-label="เลือกด่านเรียนรู้ 1 ถึง 5"></div>
+            </div>
+         </div>
+
+         <!-- =====================================================================
+           MODAL 2: ICON-DRIVEN SETTINGS & ACCESSIBILITY
+           ===================================================================== -->
+         <div
+            id="modal-settings"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="settings-title"
+            class="hidden fixed inset-0 z-[100] bg-wall/80 backdrop-blur-sm flex items-center justify-center p-3 md:p-5">
+            <div class="bg-[#fffdf9] border-4 border-ink rounded-[30px] shadow-comic-lg w-full max-w-[700px] max-h-[92vh] overflow-y-auto p-4 md:p-6 flex flex-col gap-3.5">
+               <div class="flex items-center justify-between gap-3 bg-sky-100 border-[3px] border-ink rounded-2xl px-4 py-2.5">
+                  <div class="flex items-center gap-2.5">
+                     <div class="w-10 h-10 rounded-full bg-red-500 text-white border-[3px] border-ink flex items-center justify-center shrink-0">
+                        <i data-lucide="settings" class="w-5 h-5 stroke-[2.6]"></i>
+                     </div>
+                     <div>
+                        <h2 id="settings-title" class="m-0 text-lg sm:text-xl font-black text-slate-900">ตั้งค่า (Settings)</h2>
+                        <p class="m-0 text-xs sm:text-sm font-bold text-slate-600">ปรับความเร็วสายพานและตัวช่วยการเล่น</p>
+                     </div>
+                  </div>
+
+                  <button
+                     id="btn-close-settings"
+                     type="button"
+                     class="border-[3.5px] border-ink rounded-2xl px-4 py-2 bg-green-500 text-white text-base font-black inline-flex items-center gap-1.5 shadow-comic hover:-translate-y-0.5 active:translate-y-1 transition-transform">
+                     <i data-lucide="check" class="w-5 h-5 stroke-[3]"></i>
+                     <span>ตกลง</span>
+                  </button>
+               </div>
+
+               <!-- Conveyor Pace Selector -->
+               <div class="bg-counter border-[3px] border-ink rounded-2xl p-3 flex flex-col gap-2.5">
+                  <h3 class="m-0 text-xs sm:text-sm font-black text-ink flex items-center gap-1.5">
+                     <i data-lucide="gauge" class="w-4 h-4 stroke-[2.6]"></i>
+                     <span>จังหวะสายพาน</span>
+                  </h3>
+                  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" role="group" aria-label="เลือกความเร็วสายพาน">
+                     <button
+                        type="button"
+                        data-speed-mode="manual"
+                        class="speed-chip p-2 rounded-2xl border-[3px] border-ink bg-white text-xs font-black text-slate-900 flex flex-col items-center gap-1 shadow-comic-sm transition-transform">
+                        <i data-lucide="pause-circle" class="w-6 h-6 text-sky-500 stroke-[2.5]"></i>
+                        <span>หยุดรอ</span>
+                     </button>
+                     <button
+                        type="button"
+                        data-speed-mode="slow"
+                        class="speed-chip p-2 rounded-2xl border-[3px] border-ink bg-white text-xs font-black text-slate-900 flex flex-col items-center gap-1 shadow-comic-sm transition-transform">
+                        <i data-lucide="play" class="w-6 h-6 text-red-500 stroke-[2.5]"></i>
+                        <span>ช้า</span>
+                     </button>
+                     <button
+                        type="button"
+                        data-speed-mode="normal"
+                        class="speed-chip p-2 rounded-2xl border-[3px] border-ink bg-white text-xs font-black text-slate-900 flex flex-col items-center gap-1 shadow-comic-sm transition-transform">
+                        <i data-lucide="fast-forward" class="w-6 h-6 text-amber-500 stroke-[2.5]"></i>
+                        <span>ปานกลาง</span>
+                     </button>
+                     <button
+                        type="button"
+                        data-speed-mode="fast"
+                        class="speed-chip p-2 rounded-2xl border-[3px] border-ink bg-white text-xs font-black text-slate-900 flex flex-col items-center gap-1 shadow-comic-sm transition-transform">
+                        <i data-lucide="zap" class="w-6 h-6 text-green-600 stroke-[2.5]"></i>
+                        <span>เร็ว</span>
+                     </button>
+                  </div>
+               </div>
+
+               <!-- 8 Accessibility Feature Tiles -->
+               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5" role="group" aria-label="ตัวช่วยการเข้าถึง">
+                  <button
+                     id="toggle-high-contrast"
+                     type="button"
+                     aria-pressed="false"
+                     class="a11y-icon-tile bg-white border-[3px] border-ink rounded-2xl p-2.5 flex flex-col items-center justify-between gap-1.5 shadow-comic-sm text-center">
+                     <i data-lucide="contrast" class="w-8 h-8 text-slate-900 stroke-[2.4]"></i>
+                     <span class="text-xs font-black text-slate-900">สีคมชัดสูง</span>
+                     <span class="tile-state-pill px-2.5 py-0.5 rounded-full text-[11px] font-black border-2 border-ink bg-slate-200 text-slate-700">ปิด</span>
+                  </button>
+
+                  <button
+                     id="toggle-large-sign"
+                     type="button"
+                     aria-pressed="false"
+                     class="a11y-icon-tile bg-white border-[3px] border-ink rounded-2xl p-2.5 flex flex-col items-center justify-between gap-1.5 shadow-comic-sm text-center">
+                     <i data-lucide="zoom-in" class="w-8 h-8 text-sky-600 stroke-[2.4]"></i>
+                     <span class="text-xs font-black text-slate-900">ขยายป้าย</span>
+                     <span class="tile-state-pill px-2.5 py-0.5 rounded-full text-[11px] font-black border-2 border-ink bg-slate-200 text-slate-700">ปิด</span>
+                  </button>
+
+                  <button
+                     id="toggle-tts"
+                     type="button"
+                     aria-pressed="true"
+                     class="a11y-icon-tile bg-white border-[3px] border-ink rounded-2xl p-2.5 flex flex-col items-center justify-between gap-1.5 shadow-comic-sm text-center">
+                     <i data-lucide="volume-2" class="w-8 h-8 text-sky-500 stroke-[2.4]"></i>
+                     <span class="text-xs font-black text-slate-900">เสียงอ่าน</span>
+                     <span class="tile-state-pill px-2.5 py-0.5 rounded-full text-[11px] font-black border-2 border-ink bg-slate-200 text-slate-700">เปิด</span>
+                  </button>
+
+                  <button
+                     id="toggle-visual-cues"
+                     type="button"
+                     aria-pressed="true"
+                     class="a11y-icon-tile bg-white border-[3px] border-ink rounded-2xl p-2.5 flex flex-col items-center justify-between gap-1.5 shadow-comic-sm text-center">
+                     <i data-lucide="bell-ring" class="w-8 h-8 text-amber-500 stroke-[2.4]"></i>
+                     <span class="text-xs font-black text-slate-900">ภาพแทนเสียง</span>
+                     <span class="tile-state-pill px-2.5 py-0.5 rounded-full text-[11px] font-black border-2 border-ink bg-slate-200 text-slate-700">เปิด</span>
+                  </button>
+
+                  <button
+                     id="toggle-sfx"
+                     type="button"
+                     aria-pressed="true"
+                     class="a11y-icon-tile bg-white border-[3px] border-ink rounded-2xl p-2.5 flex flex-col items-center justify-between gap-1.5 shadow-comic-sm text-center">
+                     <i data-lucide="music" class="w-8 h-8 text-indigo-500 stroke-[2.4]"></i>
+                     <span class="text-xs font-black text-slate-900">เสียงเอฟเฟกต์</span>
+                     <span class="tile-state-pill px-2.5 py-0.5 rounded-full text-[11px] font-black border-2 border-ink bg-slate-200 text-slate-700">เปิด</span>
+                  </button>
+
+                  <button
+                     id="toggle-tray-numbers"
+                     type="button"
+                     aria-pressed="true"
+                     class="a11y-icon-tile bg-white border-[3px] border-ink rounded-2xl p-2.5 flex flex-col items-center justify-between gap-1.5 shadow-comic-sm text-center">
+                     <i data-lucide="hash" class="w-8 h-8 text-slate-800 stroke-[2.4]"></i>
+                     <span class="text-xs font-black text-slate-900">เลข 1–9</span>
+                     <span class="tile-state-pill px-2.5 py-0.5 rounded-full text-[11px] font-black border-2 border-ink bg-slate-200 text-slate-700">เปิด</span>
+                  </button>
+
+                  <button
+                     id="toggle-sensory-calm"
+                     type="button"
+                     aria-pressed="false"
+                     class="a11y-icon-tile bg-white border-[3px] border-ink rounded-2xl p-2.5 flex flex-col items-center justify-between gap-1.5 shadow-comic-sm text-center">
+                     <i data-lucide="cloud-sun" class="w-8 h-8 text-teal-600 stroke-[2.4]"></i>
+                     <span class="text-xs font-black text-slate-900">โหมดสบายตา</span>
+                     <span class="tile-state-pill px-2.5 py-0.5 rounded-full text-[11px] font-black border-2 border-ink bg-slate-200 text-slate-700">ปิด</span>
+                  </button>
+
+                  <button
+                     id="toggle-focus-mode"
+                     type="button"
+                     aria-pressed="false"
+                     class="a11y-icon-tile bg-white border-[3px] border-ink rounded-2xl p-2.5 flex flex-col items-center justify-between gap-1.5 shadow-comic-sm text-center">
+                     <i data-lucide="crosshair" class="w-8 h-8 text-red-500 stroke-[2.4]"></i>
+                     <span class="text-xs font-black text-slate-900">โหมดโฟกัส</span>
+                     <span class="tile-state-pill px-2.5 py-0.5 rounded-full text-[11px] font-black border-2 border-ink bg-slate-200 text-slate-700">ปิด</span>
+                  </button>
+               </div>
+            </div>
+         </div>
+
+         <!-- =====================================================================
+           MODAL 3: VICTORY & HEALTH KNOWLEDGE SUMMARY
+           ===================================================================== -->
+         <div
+            id="modal-victory"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="victory-title"
+            class="hidden fixed inset-0 z-[100] bg-wall/80 backdrop-blur-sm flex items-center justify-center p-3 md:p-5">
+            <div class="bg-[#fffdf9] border-4 border-ink rounded-[30px] shadow-comic-lg w-full max-w-[700px] max-h-[92vh] overflow-y-auto p-4 md:p-6 flex flex-col items-center text-center gap-3.5">
+               <div id="victory-stars-row" class="flex gap-3.5 justify-center"></div>
+               <h2 id="victory-title" class="m-0 text-xl sm:text-2xl font-black text-slate-900">ยอดเยี่ยม! คุณเข้าใจความจริงเรื่องน้ำหวาน 0% แล้ว!</h2>
+               <p class="m-0 text-xs sm:text-sm font-extrabold text-slate-600">สรุปความรู้สำคัญจากบทเรียน:</p>
+
+               <div class="w-full flex flex-col gap-2 text-left bg-sky-50 border-[3px] border-ink rounded-2xl p-3.5" aria-label="สรุปความรู้สำคัญ 4 ข้อ">
+                  <div class="flex items-start gap-2.5 text-xs sm:text-sm font-bold text-slate-900">
+                     <span class="shrink-0 w-6 h-6 rounded-full bg-sky-600 text-white text-xs font-black flex items-center justify-center border-2 border-ink">1</span>
+                     <span><b>น้ำตาลเทียม 0% หลอกลิ้นว่าหวาน</b> แต่สมองไม่ได้รับน้ำตาลจริง จึงกระตุ้นให้อยากกินหวานมากขึ้น</span>
+                  </div>
+                  <div class="flex items-start gap-2.5 text-xs sm:text-sm font-bold text-slate-900">
+                     <span class="shrink-0 w-6 h-6 rounded-full bg-sky-600 text-white text-xs font-black flex items-center justify-center border-2 border-ink">2</span>
+                     <span><b>กินข้าวกับน้ำอัดลมสูตรไม่มีน้ำตาล</b> ทำให้น้ำตาลและอินซูลินในเลือดสูงกว่ากินข้าวกับน้ำเปล่า ส่งผลให้สะสมไขมันและอ้วนได้</span>
+                  </div>
+                  <div class="flex items-start gap-2.5 text-xs sm:text-sm font-bold text-slate-900">
+                     <span class="shrink-0 w-6 h-6 rounded-full bg-sky-600 text-white text-xs font-black flex items-center justify-center border-2 border-ink">3</span>
+                     <span><b>ก๊าซคาร์บอนไดออกไซด์ (CO₂)</b> ในน้ำอัดลมทำให้แน่นท้อง จุกเสียด และท้องอืด</span>
+                  </div>
+                  <div class="flex items-start gap-2.5 text-xs sm:text-sm font-bold text-slate-900">
+                     <span class="shrink-0 w-6 h-6 rounded-full bg-green-500 text-white text-xs font-black flex items-center justify-center border-2 border-ink">✓</span>
+                     <span><b>กินน้ำเปล่าดีต่อร่างกาย</b> สดชื่น ปลอดภัย ไม่ทำให้อ้วน และลดความเสี่ยงโรคเบาหวาน</span>
+                  </div>
+               </div>
+
+               <div class="flex flex-wrap justify-center gap-3 mt-1">
+                  <button
+                     id="btn-replay-all"
+                     type="button"
+                     class="border-[3.5px] border-ink rounded-2xl px-5 py-3 bg-yellow-400 text-slate-900 text-base sm:text-lg font-black inline-flex items-center gap-2 shadow-comic hover:-translate-y-0.5 active:translate-y-1 transition-transform">
+                     <i data-lucide="rotate-ccw" class="w-5 h-5 stroke-[2.6]"></i>
+                     <span>ทบทวนใหม่อีกครั้ง (1/5)</span>
+                  </button>
+                  <button
+                     id="btn-endless-chef"
+                     type="button"
+                     class="border-[3.5px] border-ink rounded-2xl px-5 py-3 bg-green-500 text-white text-base sm:text-lg font-black inline-flex items-center gap-2 shadow-comic hover:-translate-y-0.5 active:translate-y-1 transition-transform">
+                     <i data-lucide="infinity" class="w-5 h-5 stroke-[2.6]"></i>
+                     <span>ด่านท้าทายต่อเนื่อง</span>
+                  </button>
+               </div>
+            </div>
+         </div>
+      </div>
+
+      <script>
+         /**
+          * =========================================================================
+          * กินน้ำหวานสูตรน้ำตาล 0% ทำให้อ้วน — HEALTH CONVEYOR GAME ENGINE
+          * Powered by Tailwind CSS, Lucide Icons, Tone.js & Canvas Confetti
+          * =========================================================================
+          */
+         (function () {
+            'use strict';
+
+            /* -----------------------------------------------------------------------
+             * 1. CONFIGURATION & LESSON DATA
+             * ----------------------------------------------------------------------- */
+            const CONFIG = Object.freeze({
+               STORAGE_KEY: 'zero_sugar_obesity_conveyor_v2',
+               BELT_STRIPE_PERIOD_PX: 64,
+               INITIAL_TRAY_X: 100,
+               SPEEDS: Object.freeze({
+                  manual: { pxPerSec: 0, angle: -60, label: 'หยุดรอผู้เล่น' },
+                  slow: { pxPerSec: 46, angle: -60, label: 'ช้า (สีแดง)' },
+                  normal: { pxPerSec: 86, angle: 0, label: 'ปานกลาง (สีเหลือง)' },
+                  fast: { pxPerSec: 138, angle: 60, label: 'เร็ว (สีเขียว)' },
+               }),
+               TRAY_SLOTS: Object.freeze({
+                  1: [{ x: 120, y: 96 }],
+                  2: [
+                     { x: 82, y: 96 },
+                     { x: 158, y: 96 },
+                  ],
+                  3: [
+                     { x: 58, y: 96 },
+                     { x: 120, y: 96 },
+                     { x: 182, y: 96 },
+                  ],
+                  4: [
+                     { x: 66, y: 98 },
+                     { x: 174, y: 98 },
+                     { x: 84, y: 46 },
+                     { x: 156, y: 46 },
+                  ],
+               }),
+               A11Y_TOGGLES: Object.freeze([
+                  { btnId: 'toggle-high-contrast', prop: 'highContrast', bodyClass: 'high-contrast' },
+                  { btnId: 'toggle-large-sign', prop: 'largeSign', bodyClass: null },
+                  { btnId: 'toggle-tts', prop: 'tts', bodyClass: null },
+                  { btnId: 'toggle-visual-cues', prop: 'visualCues', bodyClass: null },
+                  { btnId: 'toggle-sfx', prop: 'sfx', bodyClass: null },
+                  { btnId: 'toggle-tray-numbers', prop: 'trayNumbers', bodyClass: null },
+                  { btnId: 'toggle-sensory-calm', prop: 'sensoryCalm', bodyClass: 'sensory-calm' },
+                  { btnId: 'toggle-focus-mode', prop: 'focusMode', bodyClass: 'focus-mode' },
+               ]),
+            });
+
+            /* -----------------------------------------------------------------------
+             * 2. CUSTOM DOMAIN SVG ILLUSTRATIONS (MASCOT & 9 HEALTH CARDS)
+             * ----------------------------------------------------------------------- */
+            const SvgTemplates = {
+               chefMascot({ interactive = true, happyDefault = false } = {}) {
+                  const viewBox = interactive ? '0 0 200 225' : '0 0 200 200';
+                  const bodyMarkup = interactive
+                     ? `<path d="M54 152 C50 185, 52 215, 52 220 H148 C148 215, 150 185, 146 152 Z" fill="#FFFFFF" stroke="#26211D" stroke-width="4.2" />
+                 <path d="M84 154 L100 170 L116 154" fill="none" stroke="#38BDF8" stroke-width="4" />`
+                     : '';
+
+                  const eyesMarkup = interactive
+                     ? `<g id="chef-eyes-normal">
+                   <circle cx="80" cy="105" r="7" fill="#1E293B" /><circle cx="82" cy="102" r="2.5" fill="#FFFFFF" />
+                   <circle cx="120" cy="105" r="7" fill="#1E293B" /><circle cx="122" cy="102" r="2.5" fill="#FFFFFF" />
+                 </g>
+                 <g id="chef-eyes-happy" class="hidden">
+                   <path d="M72 108 Q80 97 88 108" fill="none" stroke="#1E293B" stroke-width="4.2" stroke-linecap="round" />
+                   <path d="M112 108 Q120 97 128 108" fill="none" stroke="#1E293B" stroke-width="4.2" stroke-linecap="round" />
+                 </g>`
+                     : happyDefault
+                       ? `<path d="M72 108 Q80 97 88 108" fill="none" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round" />
+                   <path d="M112 108 Q120 97 128 108" fill="none" stroke="#1E293B" stroke-width="4.5" stroke-linecap="round" />`
+                       : '';
+
+                  const utensilsMarkup = interactive
+                     ? `<line x1="36" y1="112" x2="58" y2="115" stroke="#26211D" stroke-width="2.8" stroke-linecap="round" />
+                 <line x1="36" y1="123" x2="58" y2="122" stroke="#26211D" stroke-width="2.8" stroke-linecap="round" />
+                 <line x1="142" y1="115" x2="164" y2="112" stroke="#26211D" stroke-width="2.8" stroke-linecap="round" />
+                 <line x1="142" y1="122" x2="164" y2="123" stroke="#26211D" stroke-width="2.8" stroke-linecap="round" />
+                 <g id="chef-utensils" class="hidden">
+                   <g id="chef-lens-arm">
+                     <rect x="41" y="132" width="7" height="36" rx="3" fill="#92400E" stroke="#26211D" stroke-width="2.4" />
+                     <circle cx="44.5" cy="116" r="18" fill="#BAE6FD" stroke="#26211D" stroke-width="3.4" />
+                     <path d="M36 116 L42 122 L54 110" fill="none" stroke="#16A34A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+                     <ellipse cx="46" cy="166" rx="14" ry="12" fill="#FFFFFF" stroke="#26211D" stroke-width="3.2" />
+                   </g>
+                 </g>
+                 <g id="chef-yum-effects" class="hidden">
+                   <path d="M26 76 C22 70, 14 73, 16 80 C18 85, 26 90, 26 90 C26 90, 34 85, 36 80 C38 73, 30 70, 26 76 Z" fill="#22C55E" stroke="#26211D" stroke-width="2" />
+                   <polygon points="174,64 177,71 184,72 178,77 180,84 174,80 168,84 170,77 164,72 171,71" fill="#FACC15" stroke="#26211D" stroke-width="2" stroke-linejoin="round" />
+                 </g>`
+                     : '';
+
+                  return `
+              <svg viewBox="${viewBox}" width="100%" height="100%">
+                <path d="M62 66 C46 62, 44 38, 64 34 C66 16, 94 12, 102 26 C112 12, 140 16, 140 35 C158 39, 156 62, 138 66 Z" fill="#FFFFFF" stroke="#26211D" stroke-width="4.2" />
+                <rect x="64" y="60" width="72" height="15" rx="5" fill="#F8FAFC" stroke="#26211D" stroke-width="4.2" />
+                <rect x="96" y="34" width="8" height="20" rx="2" fill="#22C55E" />
+                <rect x="90" y="40" width="20" height="8" rx="2" fill="#22C55E" />
+                <polygon points="56,82 44,44 82,68" fill="#60A5FA" stroke="#26211D" stroke-width="4.2" stroke-linejoin="round" />
+                <polygon points="59,77 51,53 74,69" fill="#FACC15" />
+                <polygon points="144,82 156,44 118,68" fill="#60A5FA" stroke="#26211D" stroke-width="4.2" stroke-linejoin="round" />
+                <polygon points="141,77 149,53 126,69" fill="#FACC15" />
+                ${bodyMarkup}
+                <ellipse cx="100" cy="112" rx="52" ry="44" fill="#60A5FA" stroke="#26211D" stroke-width="4.2" />
+                <path d="M56 116 C56 100, 144 100, 144 116 C144 140, 124 153, 100 153 C76 153, 56 140, 56 116 Z" fill="#FFFFFF" />
+                ${eyesMarkup}
+                <ellipse cx="66" cy="120" rx="8" ry="4.5" fill="#FDA4AF" />
+                <ellipse cx="134" cy="120" rx="8" ry="4.5" fill="#FDA4AF" />
+                <polygon points="95,116 105,116 100,122" fill="#F472B6" />
+                <path d="M90 127 Q95 133 100 126 Q105 133 110 127" fill="none" stroke="#26211D" stroke-width="3.2" stroke-linecap="round" />
+                ${utensilsMarkup}
+              </svg>`;
+               },
+            };
+
+            const INGREDIENTS = Object.freeze({
+               sweetener: {
+                  id: 'sweetener',
+                  keyNum: 1,
+                  row: 'top',
+                  nameTh: 'น้ำตาลเทียม 0%',
+                  drawIcon: () => `
+              <svg viewBox="0 0 90 65" class="w-full h-full">
+                <rect x="18" y="14" width="54" height="38" rx="8" fill="#E0F2FE" stroke="#26211D" stroke-width="2.6"/>
+                <rect x="25" y="22" width="40" height="14" rx="4" fill="#0284C7"/>
+                <text x="45" y="32" text-anchor="middle" font-size="9.5" font-weight="900" fill="#FFFFFF">0% SUGAR</text>
+                <text x="45" y="46" text-anchor="middle" font-size="8.5" font-weight="800" fill="#1E293B">น้ำตาลเทียม</text>
+              </svg>`,
+                  drawOnTray: (cx, cy) => `
+              <g transform="translate(${cx - 26}, ${cy - 22})">
+                <rect x="4" y="6" width="44" height="32" rx="7" fill="#E0F2FE" stroke="#26211D" stroke-width="2.4"/>
+                <rect x="9" y="12" width="34" height="12" rx="3" fill="#0284C7"/>
+                <text x="26" y="21" text-anchor="middle" font-size="8" font-weight="900" fill="#FFFFFF">0% หวานเทียม</text>
+              </g>`,
+               },
+               brain_crave: {
+                  id: 'brain_crave',
+                  keyNum: 2,
+                  row: 'top',
+                  nameTh: 'สมองอยากหวาน',
+                  drawIcon: () => `
+              <svg viewBox="0 0 90 65" class="w-full h-full">
+                <path d="M26 38 C18 38, 17 26, 25 23 C25 14, 37 11, 45 16 C53 11, 65 14, 65 23 C73 26, 72 38, 64 38 C66 47, 56 53, 45 50 C34 53, 24 47, 26 38 Z" fill="#FDA4AF" stroke="#26211D" stroke-width="2.5"/>
+                <circle cx="37" cy="31" r="2.5" fill="#26211D"/><circle cx="53" cy="31" r="2.5" fill="#26211D"/>
+                <path d="M40 39 Q45 44 50 39" fill="none" stroke="#26211D" stroke-width="2.2" stroke-linecap="round"/>
+                <text x="19" y="17" font-size="13" font-weight="900" fill="#EF4444">+30%</text>
+              </svg>`,
+                  drawOnTray: (cx, cy) => `
+              <g transform="translate(${cx - 26}, ${cy - 24})">
+                <path d="M12 28 C5 28, 4 17, 11 14 C11 6, 21 4, 27 8 C33 4, 43 6, 43 14 C50 17, 49 28, 42 28 C44 36, 35 41, 27 38 C19 41, 10 36, 12 28 Z" fill="#FDA4AF" stroke="#26211D" stroke-width="2.4"/>
+                <circle cx="21" cy="21" r="2.2" fill="#26211D"/><circle cx="33" cy="21" r="2.2" fill="#26211D"/>
+              </g>`,
+               },
+               insulin_spike: {
+                  id: 'insulin_spike',
+                  keyNum: 3,
+                  row: 'top',
+                  nameTh: 'อินซูลิน & น้ำตาลพุ่ง',
+                  drawIcon: () => `
+              <svg viewBox="0 0 90 65" class="w-full h-full">
+                <rect x="18" y="12" width="38" height="44" rx="10" fill="#94A3B8" stroke="#26211D" stroke-width="2.5"/>
+                <rect x="24" y="18" width="26" height="17" rx="4" fill="#FEF2F2" stroke="#26211D" stroke-width="1.8"/>
+                <text x="37" y="30" text-anchor="middle" font-size="11" font-weight="900" fill="#DC2626">240</text>
+                <path d="M64 46 V18 M64 18 L57 25 M64 18 L71 25" stroke="#EF4444" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>`,
+                  drawOnTray: (cx, cy) => `
+              <g transform="translate(${cx - 26}, ${cy - 24})">
+                <rect x="4" y="4" width="30" height="36" rx="8" fill="#94A3B8" stroke="#26211D" stroke-width="2.4"/>
+                <rect x="9" y="9" width="20" height="14" rx="3" fill="#FEF2F2" stroke="#26211D" stroke-width="1.6"/>
+                <text x="19" y="19" text-anchor="middle" font-size="9" font-weight="900" fill="#DC2626">240</text>
+                <path d="M42 36 V10 M42 10 L36 16 M42 10 L48 16" stroke="#EF4444" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+              </g>`,
+               },
+               co2_bloat: {
+                  id: 'co2_bloat',
+                  keyNum: 4,
+                  row: 'top',
+                  nameTh: 'ก๊าซ CO₂ ท้องอืด',
+                  drawIcon: () => `
+              <svg viewBox="0 0 90 65" class="w-full h-full">
+                <circle cx="45" cy="34" r="21" fill="#FDE68A" stroke="#26211D" stroke-width="2.6"/>
+                <text x="45" y="39" text-anchor="middle" font-size="13" font-weight="900" fill="#B45309">CO₂</text>
+                <circle cx="22" cy="19" r="6" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+                <circle cx="69" cy="21" r="7" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/>
+              </svg>`,
+                  drawOnTray: (cx, cy) => `
+              <g transform="translate(${cx - 26}, ${cy - 24})">
+                <circle cx="26" cy="22" r="17" fill="#FDE68A" stroke="#26211D" stroke-width="2.4"/>
+                <text x="26" y="26" text-anchor="middle" font-size="11" font-weight="900" fill="#B45309">CO₂</text>
+                <circle cx="9" cy="10" r="5" fill="#BAE6FD" stroke="#0284C7" stroke-width="1.8"/>
+              </g>`,
+               },
+               zero_soda: {
+                  id: 'zero_soda',
+                  keyNum: 5,
+                  row: 'bottom',
+                  nameTh: 'น้ำอัดลม 0%',
+                  drawIcon: () => `
+              <svg viewBox="0 0 90 65" class="w-full h-full">
+                <rect x="30" y="10" width="30" height="46" rx="6" fill="#1E293B" stroke="#26211D" stroke-width="2.6"/>
+                <ellipse cx="45" cy="10" rx="15" ry="3.5" fill="#CBD5E1" stroke="#26211D" stroke-width="2"/>
+                <rect x="31" y="22" width="28" height="18" fill="#EF4444"/>
+                <text x="45" y="35" text-anchor="middle" font-size="12" font-weight="900" fill="#FFFFFF">0%</text>
+              </svg>`,
+                  drawOnTray: (cx, cy) => `
+              <g transform="translate(${cx - 22}, ${cy - 25})">
+                <rect x="8" y="4" width="28" height="38" rx="6" fill="#1E293B" stroke="#26211D" stroke-width="2.4"/>
+                <rect x="9" y="15" width="26" height="15" fill="#EF4444"/>
+                <text x="22" y="26" text-anchor="middle" font-size="10.5" font-weight="900" fill="#FFFFFF">0%</text>
+              </g>`,
+               },
+               regular_soda: {
+                  id: 'regular_soda',
+                  keyNum: 6,
+                  row: 'bottom',
+                  nameTh: 'น้ำหวาน/น้ำอัดลม',
+                  drawIcon: () => `
+              <svg viewBox="0 0 90 65" class="w-full h-full">
+                <rect x="24" y="11" width="28" height="44" rx="6" fill="#DC2626" stroke="#26211D" stroke-width="2.6"/>
+                <path d="M36 15 C42 26, 32 38, 40 52" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round"/>
+                <rect x="57" y="34" width="12" height="12" rx="2.5" fill="#FFFFFF" stroke="#26211D" stroke-width="2.2"/>
+                <rect x="63" y="21" width="12" height="12" rx="2.5" fill="#FFFFFF" stroke="#26211D" stroke-width="2.2"/>
+              </svg>`,
+                  drawOnTray: (cx, cy) => `
+              <g transform="translate(${cx - 24}, ${cy - 25})">
+                <rect x="6" y="4" width="26" height="38" rx="6" fill="#DC2626" stroke="#26211D" stroke-width="2.4"/>
+                <path d="M17 8 C23 18, 14 28, 21 39" fill="none" stroke="#FFFFFF" stroke-width="3.4" stroke-linecap="round"/>
+                <rect x="34" y="28" width="10" height="10" rx="2" fill="#FFFFFF" stroke="#26211D" stroke-width="1.8"/>
+              </g>`,
+               },
+               rice_meal: {
+                  id: 'rice_meal',
+                  keyNum: 7,
+                  row: 'bottom',
+                  nameTh: 'จานข้าว (มื้ออาหาร)',
+                  drawIcon: () => `
+              <svg viewBox="0 0 90 65" class="w-full h-full">
+                <ellipse cx="45" cy="40" rx="34" ry="16" fill="#475569" stroke="#26211D" stroke-width="2.6"/>
+                <ellipse cx="45" cy="37" rx="30" ry="13" fill="#D97706"/>
+                <ellipse cx="45" cy="35" rx="13" ry="8" fill="#FFFFFF" stroke="#26211D" stroke-width="2"/>
+                <circle cx="45" cy="35" r="5" fill="#FACC15"/>
+              </svg>`,
+                  drawOnTray: (cx, cy) => `
+              <g transform="translate(${cx - 28}, ${cy - 22})">
+                <ellipse cx="28" cy="24" rx="25" ry="13" fill="#475569" stroke="#26211D" stroke-width="2.4"/>
+                <ellipse cx="28" cy="22" rx="21" ry="10" fill="#D97706"/>
+                <ellipse cx="28" cy="21" rx="10" ry="6.5" fill="#FFFFFF" stroke="#26211D" stroke-width="1.8"/>
+                <circle cx="28" cy="21" r="4" fill="#FACC15"/>
+              </g>`,
+               },
+               fat_gain: {
+                  id: 'fat_gain',
+                  keyNum: 8,
+                  row: 'bottom',
+                  nameTh: 'สะสมไขมัน (อ้วน)',
+                  drawIcon: () => `
+              <svg viewBox="0 0 90 65" class="w-full h-full">
+                <circle cx="34" cy="35" r="13" fill="#FACC15" stroke="#26211D" stroke-width="2.5"/>
+                <circle cx="56" cy="35" r="13" fill="#FBBF24" stroke="#26211D" stroke-width="2.5"/>
+                <circle cx="45" cy="23" r="13" fill="#FDE047" stroke="#26211D" stroke-width="2.5"/>
+                <text x="45" y="45" text-anchor="middle" font-size="10" font-weight="900" fill="#78350F">FAT</text>
+              </svg>`,
+                  drawOnTray: (cx, cy) => `
+              <g transform="translate(${cx - 25}, ${cy - 24})">
+                <circle cx="17" cy="26" r="11" fill="#FACC15" stroke="#26211D" stroke-width="2.2"/>
+                <circle cx="34" cy="26" r="11" fill="#FBBF24" stroke="#26211D" stroke-width="2.2"/>
+                <circle cx="25" cy="15" r="11" fill="#FDE047" stroke="#26211D" stroke-width="2.2"/>
+                <text x="25" y="29" text-anchor="middle" font-size="9" font-weight="900" fill="#78350F">FAT</text>
+              </g>`,
+               },
+               plain_water: {
+                  id: 'plain_water',
+                  keyNum: 9,
+                  row: 'bottom',
+                  nameTh: 'น้ำเปล่าสะอาด',
+                  drawIcon: () => `
+              <svg viewBox="0 0 90 65" class="w-full h-full">
+                <path d="M30 14 H60 L55 52 H35 Z" fill="#E0F2FE" stroke="#26211D" stroke-width="2.6" stroke-linejoin="round"/>
+                <path d="M33 28 H57 L54 50 H36 Z" fill="#38BDF8"/>
+                <path d="M37 33 Q45 30 53 33" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round"/>
+                <polygon points="66,14 68,19 73,20 69,23 70,28 66,25 62,28 63,23 59,20 64,19" fill="#22C55E" stroke="#26211D" stroke-width="1.5"/>
+              </svg>`,
+                  drawOnTray: (cx, cy) => `
+              <g transform="translate(${cx - 24}, ${cy - 25})">
+                <path d="M10 6 H38 L34 40 H14 Z" fill="#E0F2FE" stroke="#26211D" stroke-width="2.4" stroke-linejoin="round"/>
+                <path d="M12 19 H36 L33 38 H15 Z" fill="#38BDF8"/>
+                <path d="M16 24 Q24 21 32 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+              </g>`,
+               },
+            });
+
+            const INGREDIENT_LIST = Object.freeze(Object.values(INGREDIENTS));
+            const INGREDIENT_BY_KEY = Object.freeze(Object.fromEntries(INGREDIENT_LIST.map((i) => [i.keyNum, i])));
+
+            const ORDERS = Object.freeze([
+               {
+                  id: 1,
+                  title: 'รู้จักน้ำอัดลมและก๊าซ CO₂',
+                  thumbKey: 'co2_bloat',
+                  factSummary: 'น้ำอัดลมมีน้ำ น้ำตาล สี กลิ่น กรดฟอสฟอริก และก๊าซคาร์บอนไดออกไซด์ ทำให้แน่นท้อง จุกเสียด และท้องอืดได้!',
+                  recipe: ['regular_soda', 'co2_bloat'],
+               },
+               {
+                  id: 2,
+                  title: 'น้ำตาลเทียม 0% หลอกสมอง',
+                  thumbKey: 'sweetener',
+                  factSummary: 'น้ำอัดลมสูตร 0% มีน้ำตาลเทียมหลอกลิ้นว่าหวาน สมองไม่ได้รับน้ำตาลจริง จึงกระตุ้นให้อยากกินหวานมากขึ้น!',
+                  recipe: ['zero_soda', 'sweetener', 'brain_crave'],
+               },
+               {
+                  id: 3,
+                  title: 'กินข้าวกับน้ำอัดลม 0%',
+                  thumbKey: 'zero_soda',
+                  factSummary: 'กินข้าวกับน้ำอัดลมสูตรไม่มีน้ำตาล จะทำให้น้ำตาลและอินซูลินในเลือดสูงกว่ากินข้าวกับน้ำเปล่า!',
+                  recipe: ['rice_meal', 'zero_soda', 'insulin_spike'],
+               },
+               {
+                  id: 4,
+                  title: 'ทำไมน้ำหวาน 0% ทำให้อ้วน?',
+                  thumbKey: 'fat_gain',
+                  factSummary: 'สมองอยากน้ำตาลจริงทำให้อยากกินหวานเพิ่ม อินซูลินหลั่งมาก พลังงานใช้ไม่หมดจึงสะสมไขมันทำให้อ้วน!',
+                  recipe: ['zero_soda', 'brain_crave', 'insulin_spike', 'fat_gain'],
+               },
+               {
+                  id: 5,
+                  title: 'ทางเลือกที่ดีที่สุด: กินน้ำเปล่า',
+                  thumbKey: 'plain_water',
+                  factSummary: 'ยอดเยี่ยม! กินข้าวกับน้ำเปล่าช่วยคุมระดับน้ำตาลและอินซูลินในเลือด กินน้ำเปล่าดีต่อร่างกาย!',
+                  recipe: ['rice_meal', 'plain_water'],
+               },
+            ]);
+
+            const ENDLESS_SCENARIOS = Object.freeze([
+               {
+                  title: 'กลไกน้ำตาลเทียมหลอกสมอง',
+                  factSummary: 'น้ำตาลเทียมหลอกลิ้นว่าหวาน ทำให้สมองอยากกินหวานมากขึ้นและสะสมไขมัน!',
+                  recipe: ['sweetener', 'brain_crave', 'fat_gain'],
+               },
+               {
+                  title: 'มื้ออาหารสุขภาพดีกับน้ำเปล่า',
+                  factSummary: 'กินข้าวกับน้ำเปล่าดีต่อร่างกาย ไม่ทำให้น้ำตาลและอินซูลินพุ่งสูง!',
+                  recipe: ['rice_meal', 'plain_water'],
+               },
+               {
+                  title: 'ผลของก๊าซคาร์บอนไดออกไซด์',
+                  factSummary: 'น้ำอัดลมสูตร 0% ก็มีก๊าซ CO₂ ที่ทำให้แน่นท้อง จุกเสียด และท้องอืดได้เช่นกัน!',
+                  recipe: ['zero_soda', 'co2_bloat'],
+               },
+               {
+                  title: 'กินหวานมากพลังงานเหลือทำให้อ้วน',
+                  factSummary: 'กินหวานมากร่างกายใช้พลังงานไม่หมด ทำให้อ้วนและเสี่ยงโรคเบาหวาน!',
+                  recipe: ['regular_soda', 'insulin_spike', 'fat_gain'],
+               },
+            ]);
+
+            /* -----------------------------------------------------------------------
+             * 3. EXTERNAL LIBRARY WRAPPERS: TONE.JS AUDIO, SPEECH & CONFETTI
+             * ----------------------------------------------------------------------- */
+            const AudioEngine = {
+               synth: null,
+
+               async ensureReady() {
+                  try {
+                     if (typeof Tone === 'undefined') return false;
+                     if (Tone.context.state !== 'running') {
+                        await Tone.start();
+                     }
+                     if (!this.synth) {
+                        this.synth = new Tone.PolySynth(Tone.Synth, {
+                           oscillator: { type: 'triangle' },
+                           envelope: { attack: 0.01, decay: 0.12, sustain: 0.05, release: 0.2 },
+                        }).toDestination();
+                     }
+                     return true;
+                  } catch (_err) {
+                     return false;
+                  }
+               },
+
+               async play(type, a11y) {
+                  if (!a11y.sfx) return;
+                  const ready = await this.ensureReady();
+                  if (!ready || !this.synth) return;
+
+                  try {
+                     this.synth.volume.value = a11y.sensoryCalm ? -16 : -8;
+                     const now = Tone.now();
+                     if (type === 'place') this.synth.triggerAttackRelease(['A4', 'E5'], '16n', now);
+                     else if (type === 'undo') this.synth.triggerAttackRelease('D4', '16n', now);
+                     else if (type === 'inspect') this.synth.triggerAttackRelease(['D5', 'A5'], '16n', now);
+                     else if (type === 'error') this.synth.triggerAttackRelease(['F3', 'E3'], '8n', now);
+                     else if (type === 'success') {
+                        ['C5', 'E5', 'G5', 'C6'].forEach((note, i) => {
+                           this.synth.triggerAttackRelease(note, '16n', now + i * 0.09);
+                        });
+                     }
+                  } catch (_err) {
+                     // Ignore audio errors
+                  }
+               },
+            };
+
+            const SpeechEngine = {
+               speak(text, a11y) {
+                  if (!a11y.tts || !('speechSynthesis' in window)) return;
+                  try {
+                     window.speechSynthesis.cancel();
+                     const utter = new SpeechSynthesisUtterance(text);
+                     utter.lang = 'th-TH';
+                     utter.rate = a11y.sensoryCalm ? 0.9 : 1.02;
+                     window.speechSynthesis.speak(utter);
+                  } catch (_err) {}
+               },
+            };
+
+            const CelebrationFX = {
+               burst(isGrand = false) {
+                  if (state.a11y.focusMode || typeof confetti !== 'function') return;
+                  const scalar = state.a11y.sensoryCalm ? 0.65 : 1;
+                  confetti({
+                     particleCount: Math.round((isGrand ? 95 : 42) * scalar),
+                     spread: isGrand ? 85 : 60,
+                     origin: { y: 0.62 },
+                     colors: ['#22c55e', '#38bdf8', '#facc15', '#fb7185'],
+                  });
+               },
+            };
+
+            /* -----------------------------------------------------------------------
+             * 4. STORAGE & STATE MANAGEMENT
+             * ----------------------------------------------------------------------- */
+            const state = {
+               screen: 'start',
+               screenBeforeSettings: 'start',
+               orderIndex: 0,
+               endlessMode: false,
+               currentOrder: ORDERS[0],
+               placedItems: [],
+               completedOrderIds: [],
+               completedOrdersCount: 0,
+               starsEarned: 0,
+               hasSeenStagePointer: false,
+               hasSeenPlayPointer: false,
+               beltPaused: false,
+               speedMode: 'normal',
+               currentBeltVelocity: 0,
+               plateX: CONFIG.INITIAL_TRAY_X,
+               beltStripeOffset: 0,
+               plateDeliveredLock: false,
+               a11y: {
+                  highContrast: false,
+                  largeSign: false,
+                  tts: true,
+                  visualCues: true,
+                  sfx: true,
+                  trayNumbers: true,
+                  sensoryCalm: false,
+                  focusMode: false,
+               },
+            };
+
+            const StorageService = {
+               save() {
+                  try {
+                     localStorage.setItem(
+                        CONFIG.STORAGE_KEY,
+                        JSON.stringify({
+                           completedOrderIds: state.completedOrderIds,
+                           completedOrdersCount: state.completedOrdersCount,
+                           starsEarned: state.starsEarned,
+                           hasSeenStagePointer: state.hasSeenStagePointer,
+                           hasSeenPlayPointer: state.hasSeenPlayPointer,
+                           speedMode: state.speedMode,
+                           a11y: state.a11y,
+                        }),
+                     );
+                  } catch (_err) {}
+               },
+               load() {
+                  try {
+                     const parsed = JSON.parse(localStorage.getItem(CONFIG.STORAGE_KEY) || 'null');
+                     if (!parsed) return;
+                     if (Array.isArray(parsed.completedOrderIds)) {
+                        state.completedOrderIds = parsed.completedOrderIds.filter((id) => ORDERS.some((o) => o.id === id));
+                     }
+                     if (typeof parsed.completedOrdersCount === 'number') state.completedOrdersCount = Math.max(0, parsed.completedOrdersCount);
+                     if (typeof parsed.starsEarned === 'number') state.starsEarned = Math.min(3, Math.max(0, parsed.starsEarned));
+                     if (typeof parsed.hasSeenStagePointer === 'boolean') state.hasSeenStagePointer = parsed.hasSeenStagePointer;
+                     if (typeof parsed.hasSeenPlayPointer === 'boolean') state.hasSeenPlayPointer = parsed.hasSeenPlayPointer;
+                     if (parsed.speedMode && CONFIG.SPEEDS[parsed.speedMode]) state.speedMode = parsed.speedMode;
+                     if (parsed.a11y) Object.assign(state.a11y, parsed.a11y);
+                  } catch (_err) {}
+               },
+            };
+
+            const DOM = {
+               el: {},
+               init() {
+                  [
+                     'game-app',
+                     'btn-home',
+                     'btn-undo',
+                     'btn-speak-order',
+                     'btn-settings',
+                     'recipe-signboard',
+                     'sign-order-label',
+                     'sign-order-title',
+                     'sign-sequence-row',
+                     'visual-cue-banner',
+                     'cue-icon',
+                     'cue-text',
+                     'chef-whiskers-container',
+                     'moving-plate-group',
+                     'plate-food-layers',
+                     'belt-stripes',
+                     'gauge-needle',
+                     'btn-belt-toggle',
+                     'icon-belt-pause',
+                     'icon-belt-play',
+                     'tray-row-top',
+                     'tray-row-bottom',
+                     'star-tube-fill',
+                     'order-counter-badge',
+                     'modal-start',
+                     'start-order-grid',
+                     'modal-settings',
+                     'btn-close-settings',
+                     'modal-victory',
+                     'victory-stars-row',
+                     'btn-replay-all',
+                     'btn-endless-chef',
+                  ].forEach((id) => {
+                     this.el[id] = document.getElementById(id);
+                  });
+               },
+            };
+
+            function createEndlessOrder(orderNum) {
+               const tpl = ENDLESS_SCENARIOS[(orderNum - 1) % ENDLESS_SCENARIOS.length];
+               return {
+                  id: orderNum,
+                  title: `${tpl.title} #${orderNum}`,
+                  factSummary: tpl.factSummary,
+                  recipe: [...tpl.recipe],
+               };
+            }
+
+            /* -----------------------------------------------------------------------
+             * 5. CONVEYOR ENGINE & CANCELLABLE ASYNC DELIVERY SEQUENCE
+             * ----------------------------------------------------------------------- */
+            const ConveyorEngine = {
+               deliveryToken: 0,
+               animFrameId: null,
+               timers: new Set(),
+               lastLoopTime: performance.now(),
+
+               advanceStripes(deltaPx) {
+                  const period = CONFIG.BELT_STRIPE_PERIOD_PX;
+                  state.beltStripeOffset = (((state.beltStripeOffset + deltaPx) % period) + period) % period;
+                  if (DOM.el['belt-stripes']) {
+                     DOM.el['belt-stripes'].style.transform = `translate3d(${(state.beltStripeOffset - period).toFixed(3)}px, 0, 0)`;
+                  }
+               },
+
+               setTrayX(x) {
+                  state.plateX = x;
+                  const tray = DOM.el['moving-plate-group'];
+                  if (tray) {
+                     const rounded = x.toFixed(2);
+                     tray.style.setProperty('--plate-x', `${rounded}px`);
+                     tray.style.transform = `translate3d(${rounded}px, 0, 0)`;
+                  }
+               },
+
+               cancelDelivery() {
+                  this.deliveryToken += 1;
+                  if (this.animFrameId !== null) {
+                     cancelAnimationFrame(this.animFrameId);
+                     this.animFrameId = null;
+                  }
+                  this.timers.forEach((id) => clearTimeout(id));
+                  this.timers.clear();
+               },
+
+               wait(ms, token) {
+                  return new Promise((resolve) => {
+                     const id = setTimeout(() => {
+                        this.timers.delete(id);
+                        resolve(token === this.deliveryToken);
+                     }, ms);
+                     this.timers.add(id);
+                  });
+               },
+
+               slideTrayTo(targetX, speedFn, token) {
+                  return new Promise((resolve) => {
+                     let lastTime = performance.now();
+                     const step = (now) => {
+                        if (token !== this.deliveryToken) {
+                           this.animFrameId = null;
+                           return resolve(false);
+                        }
+                        const dt = Math.min(0.05, (now - lastTime) / 1000);
+                        lastTime = now;
+
+                        const dist = targetX - state.plateX;
+                        if (Math.abs(dist) <= 1.5) {
+                           this.setTrayX(targetX);
+                           this.animFrameId = null;
+                           return resolve(true);
+                        }
+
+                        const dir = dist > 0 ? 1 : -1;
+                        const speed = speedFn(Math.abs(dist));
+                        let dx = dir * speed * dt;
+                        if (Math.abs(dx) > Math.abs(dist)) dx = dist;
+
+                        this.setTrayX(state.plateX + dx);
+                        this.advanceStripes(dx);
+                        this.animFrameId = requestAnimationFrame(step);
+                     };
+                     this.animFrameId = requestAnimationFrame(step);
+                  });
+               },
+
+               async runDeliverySequence(onComplete) {
+                  this.cancelDelivery();
+                  const token = this.deliveryToken;
+
+                  if (!(await this.wait(550, token))) return;
+
+                  const chefRect = DOM.el['chef-whiskers-container']?.getBoundingClientRect();
+                  const chefStopX = chefRect ? Math.max(200, Math.min(window.innerWidth - 290, chefRect.left - 115)) : Math.max(220, window.innerWidth - 340);
+
+                  const maxSlideSpeed = state.a11y.sensoryCalm ? 165 : 225;
+                  if (!(await this.slideTrayTo(chefStopX, (d) => Math.max(48, Math.min(maxSlideSpeed, d * 4.2)), token))) return;
+
+                  UIRenderer.setChefMood('inspecting');
+                  AudioEngine.play('inspect', state.a11y);
+                  if (!(await this.wait(state.a11y.sensoryCalm ? 2100 : 1750, token))) return;
+
+                  UIRenderer.setChefMood('happy');
+                  AudioEngine.play('place', state.a11y);
+                  const exitSpeed = state.a11y.sensoryCalm ? 220 : 300;
+                  if (!(await this.slideTrayTo(window.innerWidth + 180, () => exitSpeed, token))) return;
+
+                  UIRenderer.setChefMood('idle');
+                  onComplete();
+               },
+
+               startLoop() {
+                  this.lastLoopTime = performance.now();
+                  const loop = (now) => {
+                     const dt = Math.min(0.05, (now - this.lastLoopTime) / 1000);
+                     this.lastLoopTime = now;
+
+                     if (state.screen === 'playing' && !state.plateDeliveredLock) {
+                        const cfg = CONFIG.SPEEDS[state.speedMode] || CONFIG.SPEEDS.normal;
+                        const targetSpeed = state.beltPaused ? 0 : cfg.pxPerSec;
+
+                        state.currentBeltVelocity += (targetSpeed - state.currentBeltVelocity) * Math.min(1, dt * 10);
+                        if (Math.abs(targetSpeed - state.currentBeltVelocity) < 0.15) {
+                           state.currentBeltVelocity = targetSpeed;
+                        }
+
+                        if (state.currentBeltVelocity > 0.01) {
+                           const dx = state.currentBeltVelocity * dt;
+                           this.advanceStripes(dx);
+                           let nextX = state.plateX + dx;
+                           if (nextX > window.innerWidth + 110) {
+                              nextX = -180;
+                              UIRenderer.showVisualCue('ถาดวนกลับมาเริ่มรอบใหม่แล้ว เรียงลำดับต่อได้เลย!', 'info');
+                           }
+                           this.setTrayX(nextX);
+                        }
+                     }
+                     requestAnimationFrame(loop);
+                  };
+                  requestAnimationFrame(loop);
+               },
+            };
+
+            /* -----------------------------------------------------------------------
+             * 6. UI RENDERER (DOM UPDATES, CUES, MASCOT MOODS, TRAYS & MODALS)
+             * ----------------------------------------------------------------------- */
+            const UIRenderer = {
+               cueTimer: null,
+
+               refreshIcons() {
+                  if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                     window.lucide.createIcons();
+                  }
+               },
+
+               initMascots() {
+                  if (DOM.el['chef-whiskers-container']) {
+                     DOM.el['chef-whiskers-container'].innerHTML = SvgTemplates.chefMascot({ interactive: true });
+                  }
+               },
+
+               createPointingFingerBadge(id) {
+                  return `
+              <div id="${id}" aria-hidden="true" class="tutorial-finger-tap pointer-events-none absolute -bottom-5 -right-2 z-30 flex items-center justify-center drop-shadow-md">
+                <span class="absolute w-10 h-10 rounded-full bg-yellow-400/55 animate-ping"></span>
+                <svg width="46" height="46" viewBox="0 0 48 48" fill="none">
+                  <path
+                    d="M21 8C21 6.3 22.3 5 24 5C25.7 5 27 6.3 27 8V21H29.5C30.9 21 32 22.1 32 23.5V24.5H34C35.4 24.5 36.5 25.6 36.5 27V33C36.5 38.5 32 43 26.5 43H21.5C17.2 43 13.5 40.2 12.2 36.1L9.6 28.2C9.1 26.7 10 25.1 11.5 24.7C12.9 24.3 14.3 25 14.9 26.3L16.5 29.5V8Z"
+                    fill="#FACC15"
+                    stroke="#26211D"
+                    stroke-width="3"
+                    stroke-linejoin="round"
+                  />
+                </svg>
+              </div>`;
+               },
+
+               clearTutorialPointers() {
+                  document.getElementById('stage-tutorial-finger')?.remove();
+                  document.getElementById('play-tutorial-finger')?.remove();
+               },
+
+               showPlayTutorialFinger(ingredientId) {
+                  this.clearTutorialPointers();
+                  if (state.hasSeenPlayPointer) return;
+                  const targetCard = document.getElementById(`tray-${ingredientId}`);
+                  if (!targetCard) return;
+                  targetCard.insertAdjacentHTML('beforeend', this.createPointingFingerBadge('play-tutorial-finger'));
+               },
+
+               showVisualCue(message, type = 'info', durationMs = 2800) {
+                  const banner = DOM.el['visual-cue-banner'];
+                  const iconEl = DOM.el['cue-icon'];
+                  const textEl = DOM.el['cue-text'];
+                  if (!banner || !iconEl || !textEl) return;
+
+                  if (!state.a11y.visualCues) {
+                     banner.classList.add('opacity-0', 'pointer-events-none');
+                     banner.classList.remove('opacity-100', 'translate-y-1');
+                     return;
+                  }
+
+                  const iconMap = {
+                     success: '<i data-lucide="check-circle-2" class="w-5 h-5 text-green-600 stroke-[2.6]"></i>',
+                     error: '<i data-lucide="x-circle" class="w-5 h-5 text-red-600 stroke-[2.6]"></i>',
+                     info: '<i data-lucide="info" class="w-5 h-5 text-sky-600 stroke-[2.6]"></i>',
+                  };
+
+                  iconEl.innerHTML = iconMap[type] || iconMap.info;
+                  textEl.textContent = message;
+                  this.refreshIcons();
+
+                  banner.classList.remove('opacity-0', 'pointer-events-none');
+                  banner.classList.add('opacity-100', 'translate-y-1');
+
+                  if (this.cueTimer) clearTimeout(this.cueTimer);
+                  this.cueTimer = setTimeout(() => {
+                     banner.classList.add('opacity-0', 'pointer-events-none');
+                     banner.classList.remove('opacity-100', 'translate-y-1');
+                  }, durationMs);
+               },
+
+               setChefMood(mood) {
+                  const container = DOM.el['chef-whiskers-container'];
+                  if (!container) return;
+                  const eyesNormal = document.getElementById('chef-eyes-normal');
+                  const eyesHappy = document.getElementById('chef-eyes-happy');
+                  const utensils = document.getElementById('chef-utensils');
+                  const yumEffects = document.getElementById('chef-yum-effects');
+
+                  container.classList.remove('chef-happy', 'chef-oops', 'chef-inspecting');
+                  const isUpbeat = mood === 'happy' || mood === 'inspecting';
+                  if (eyesNormal) eyesNormal.classList.toggle('hidden', isUpbeat);
+                  if (eyesHappy) eyesHappy.classList.toggle('hidden', !isUpbeat);
+                  if (utensils) utensils.classList.toggle('hidden', mood !== 'inspecting');
+                  if (yumEffects) yumEffects.classList.toggle('hidden', mood !== 'inspecting');
+
+                  if (mood === 'happy') container.classList.add('chef-happy');
+                  else if (mood === 'inspecting') container.classList.add('chef-inspecting');
+                  else if (mood === 'oops') {
+                     container.classList.add('chef-oops');
+                     setTimeout(() => {
+                        if (!state.plateDeliveredLock) this.setChefMood('idle');
+                     }, 750);
+                  }
+               },
+
+               updateBeltToggleUI() {
+                  const isStopped = state.beltPaused || state.speedMode === 'manual';
+                  DOM.el['icon-belt-pause']?.classList.toggle('hidden', isStopped);
+                  DOM.el['icon-belt-play']?.classList.toggle('hidden', !isStopped);
+                  DOM.el['btn-belt-toggle']?.setAttribute('aria-pressed', String(isStopped));
+               },
+
+               setSpeedMode(mode, announce = false) {
+                  const validMode = CONFIG.SPEEDS[mode] ? mode : 'normal';
+                  state.speedMode = validMode;
+                  state.beltPaused = validMode === 'manual';
+
+                  const cfg = CONFIG.SPEEDS[validMode];
+                  DOM.el['gauge-needle']?.setAttribute('transform', `rotate(${cfg.angle} 90 98)`);
+
+                  document.querySelectorAll('.speed-chip').forEach((chip) => {
+                     chip.classList.toggle('selected', chip.dataset.speedMode === validMode);
+                  });
+
+                  this.updateBeltToggleUI();
+                  StorageService.save();
+
+                  if (announce) {
+                     AudioEngine.play('place', state.a11y);
+                     this.showVisualCue(`ความเร็วสายพาน: ${cfg.label}`, 'info');
+                     SpeechEngine.speak(`ความเร็วสายพาน ${cfg.label}`, state.a11y);
+                  }
+               },
+
+               buildPrepTrays(onSelect) {
+                  const topRow = DOM.el['tray-row-top'];
+                  const bottomRow = DOM.el['tray-row-bottom'];
+                  if (!topRow || !bottomRow) return;
+                  topRow.innerHTML = '';
+                  bottomRow.innerHTML = '';
+
+                  INGREDIENT_LIST.forEach((item) => {
+                     const card = document.createElement('button');
+                     card.type = 'button';
+                     card.id = `tray-${item.id}`;
+                     card.ariaLabel = `${item.nameTh} (ปุ่มเลข ${item.keyNum})`;
+                     card.className =
+                        'relative bg-tray border-[3.5px] border-ink rounded-[18px] px-1.5 pt-1.5 pb-1 min-h-[78px] sm:min-h-[100px] flex flex-col items-center justify-between cursor-pointer shadow-comic hover:-translate-y-0.5 active:translate-y-1 transition-transform focus-visible:outline focus-visible:outline-4 focus-visible:outline-sky-400';
+                     card.innerHTML = `
+                <span class="tray-num-badge absolute top-1 left-1.5 bg-ink text-white text-[11px] font-extrabold w-5 h-5 rounded-md flex items-center justify-center">${item.keyNum}</span>
+                <div class="w-full h-[46px] sm:h-[64px] flex items-center justify-center" aria-hidden="true">${item.drawIcon()}</div>
+                <span class="text-[10px] sm:text-xs font-extrabold text-ink text-center leading-tight truncate max-w-full">${item.nameTh}</span>
+              `;
+                     card.addEventListener('click', () => onSelect(item.id, card));
+                     (item.row === 'top' ? topRow : bottomRow).appendChild(card);
+                  });
+               },
+
+               renderSignboard() {
+                  const order = state.currentOrder;
+                  DOM.el['sign-order-label'].textContent = state.endlessMode ? `ด่านท้าทาย #${order.id}` : `ด่านที่ ${order.id} / ${ORDERS.length}`;
+                  DOM.el['sign-order-title'].textContent = order.title;
+
+                  let html = '';
+                  order.recipe.forEach((ingId, idx) => {
+                     const ing = INGREDIENTS[ingId];
+                     const isPlaced = idx < state.placedItems.length;
+                     const isMatch = isPlaced && state.placedItems[idx] === ingId;
+                     const isWrong = isPlaced && state.placedItems[idx] !== ingId;
+                     const isActive = idx === state.placedItems.length;
+
+                     let slotStyle = 'bg-white border-ink';
+                     let numBg = 'bg-ink';
+                     let badge = '';
+
+                     if (isMatch) {
+                        slotStyle = 'bg-green-100 border-green-600';
+                        numBg = 'bg-green-600';
+                        badge = `<span class="absolute -bottom-1.5 -right-1.5 w-5 h-5 bg-green-500 text-white border-2 border-ink rounded-full flex items-center justify-center" aria-hidden="true"><i data-lucide="check" class="w-3 h-3 stroke-[3]"></i></span>`;
+                     } else if (isWrong) {
+                        slotStyle = 'bg-red-100 border-red-500';
+                        numBg = 'bg-red-600';
+                        badge = `<span class="absolute -bottom-1.5 -right-1.5 w-5 h-5 bg-red-500 text-white border-2 border-ink rounded-full flex items-center justify-center" aria-hidden="true"><i data-lucide="x" class="w-3 h-3 stroke-[3]"></i></span>`;
+                     } else if (isActive) {
+                        slotStyle = 'bg-white border-sky-600 ring-4 ring-sky-300/60 scale-105';
+                     }
+
+                     html += `
+                <div class="relative w-12 h-12 sm:w-16 sm:h-16 border-[3px] rounded-2xl flex items-center justify-center transition-all ${slotStyle}" title="${idx + 1}. ${ing.nameTh}" aria-label="ลำดับที่ ${idx + 1}: ${ing.nameTh}">
+                  <span class="absolute -top-2 -left-2 w-5 h-5 rounded-full ${numBg} text-white text-[11px] font-extrabold flex items-center justify-center">${idx + 1}</span>
+                  <div class="w-[82%] h-[82%]">${ing.drawIcon()}</div>
+                  ${badge}
+                </div>
+              `;
+
+                     if (idx < order.recipe.length - 1) {
+                        html += `<i data-lucide="arrow-right" class="w-4 h-4 sm:w-5 sm:h-5 text-sky-600 stroke-[3] shrink-0" aria-hidden="true"></i>`;
+                     }
+                  });
+
+                  html += `
+              <div class="flex items-center gap-1 pl-1" aria-hidden="true">
+                <i data-lucide="arrow-right" class="w-4 h-4 sm:w-5 sm:h-5 text-sky-600 stroke-[3]"></i>
+                <svg width="42" height="30" viewBox="0 0 60 44" fill="none">
+                  <rect x="6" y="25" width="48" height="10" rx="5" fill="#FFFFFF" stroke="#26211D" stroke-width="2.6"/>
+                  <path d="M30 5V18M24 13L30 19L36 13" stroke="#22C55E" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>`;
+
+                  DOM.el['sign-sequence-row'].innerHTML = html;
+                  this.refreshIcons();
+               },
+
+               renderPlateLayers() {
+                  const layersGroup = DOM.el['plate-food-layers'];
+                  if (!layersGroup) return;
+
+                  const count = state.placedItems.length;
+                  if (count === 0) {
+                     layersGroup.innerHTML = '';
+                     this.updateUndoButton();
+                     return;
+                  }
+
+                  const slots = CONFIG.TRAY_SLOTS[count] || CONFIG.TRAY_SLOTS[4];
+                  layersGroup.innerHTML = state.placedItems
+                     .map((ingId, idx) => {
+                        const ing = INGREDIENTS[ingId];
+                        const pos = slots[idx] || { x: 120, y: 96 };
+                        return ing
+                           ? `<rect x="${pos.x - 27}" y="${pos.y - 26}" width="54" height="44" rx="11" fill="#FFFDF9" stroke="#26211D" stroke-width="2.4"/>
+                     ${ing.drawOnTray(pos.x, pos.y)}
+                     <circle cx="${pos.x - 23}" cy="${pos.y - 23}" r="8.5" fill="#0284C7" stroke="#26211D" stroke-width="1.8"/>
+                     <text x="${pos.x - 23}" y="${pos.y - 19.5}" text-anchor="middle" font-size="10" font-weight="900" fill="#FFFFFF">${idx + 1}</text>`
+                           : '';
+                     })
+                     .join('');
+
+                  this.updateUndoButton();
+               },
+
+               updateUndoButton() {
+                  const btn = DOM.el['btn-undo'];
+                  if (!btn) return;
+                  const hasItems = state.placedItems.length > 0;
+                  const canPrev = !state.endlessMode && state.orderIndex > 0;
+                  const hasWrong = state.placedItems.some((id, idx) => id !== state.currentOrder.recipe[idx]);
+                  btn.disabled = state.plateDeliveredLock || (!hasItems && !canPrev);
+                  btn.classList.toggle('btn-undo-attention', !state.plateDeliveredLock && hasWrong);
+               },
+
+               animateCardToTray(ingredientId, sourceEl) {
+                  if (state.a11y.focusMode || !sourceEl) return;
+                  const plateEl = DOM.el['moving-plate-group'];
+                  const ing = INGREDIENTS[ingredientId];
+                  if (!plateEl || !ing) return;
+
+                  const src = sourceEl.getBoundingClientRect();
+                  const dst = plateEl.getBoundingClientRect();
+                  const flyer = document.createElement('div');
+                  flyer.className = 'fixed z-[60] pointer-events-none w-[72px] h-[72px] transition-all duration-300 ease-out';
+                  flyer.innerHTML = ing.drawIcon();
+                  flyer.style.left = `${src.left + src.width / 2 - 36}px`;
+                  flyer.style.top = `${src.top + src.height / 2 - 36}px`;
+                  document.body.appendChild(flyer);
+
+                  requestAnimationFrame(() => {
+                     const dx = dst.left + dst.width / 2 - (src.left + src.width / 2);
+                     const dy = dst.top + dst.height * 0.65 - (src.top + src.height / 2);
+                     flyer.style.transform = `translate3d(${dx}px, ${dy}px, 0) scale(0.85)`;
+                     flyer.style.opacity = '0.2';
+                  });
+                  setTimeout(() => flyer.remove(), 350);
+               },
+
+               updateStarGauge() {
+                  const completedUniqueCount = state.completedOrderIds.length;
+                  const pct = state.endlessMode ? 100 : Math.min(100, Math.round((completedUniqueCount / ORDERS.length) * 100));
+                  if (DOM.el['star-tube-fill']) DOM.el['star-tube-fill'].style.height = `${pct}%`;
+                  if (DOM.el['order-counter-badge']) {
+                     DOM.el['order-counter-badge'].textContent = state.endlessMode ? `★ ${state.completedOrdersCount}` : `${state.currentOrder.id} / ${ORDERS.length}`;
+                  }
+
+                  [20, 60, 100].forEach((threshold, idx) => {
+                     const marker = document.getElementById(`star-marker-${idx + 1}`);
+                     if (!marker) return;
+                     const earned = pct >= threshold;
+                     marker.classList.toggle('scale-110', earned);
+                     marker.innerHTML = `<i data-lucide="star" class="w-7 h-7 stroke-ink stroke-[2.4] ${earned ? 'fill-yellow-400 text-yellow-400' : 'fill-slate-300 text-slate-300'}"></i>`;
+                  });
+                  this.refreshIcons();
+               },
+
+               renderStageSelector(onPlayOrder) {
+                  const completedSet = new Set(state.completedOrderIds);
+                  const grid = DOM.el['start-order-grid'];
+                  if (!grid) return;
+                  grid.innerHTML = '';
+
+                  ORDERS.forEach((order, idx) => {
+                     const isSelected = idx === state.orderIndex;
+                     const isDone = completedSet.has(order.id);
+                     const thumbIng = INGREDIENTS[order.thumbKey] || INGREDIENTS.co2_bloat;
+                     const showStageFinger = idx === 0 && !state.hasSeenStagePointer;
+
+                     const card = document.createElement('button');
+                     card.type = 'button';
+                     card.ariaLabel = `ด่านที่ ${order.id}: ${order.title} (${order.recipe.length} ขั้นตอน)`;
+                     card.className = `lobby-surface relative rounded-[22px] p-3.5 flex flex-col justify-between gap-2.5 text-left cursor-pointer transition-all hover:-translate-y-1 active:translate-y-0.5 focus-visible:outline focus-visible:outline-4 focus-visible:outline-sky-400 ${
+                        isSelected ? 'bg-sky-50 border-[3.5px] border-sky-600 shadow-comic' : 'bg-white border-[3px] border-ink shadow-comic-sm'
+                     }`;
+
+                     card.innerHTML = `
+                <div class="w-full flex items-center justify-between gap-1">
+                  <span class="${isSelected ? 'bg-sky-600' : 'bg-slate-800'} text-white text-xs font-black px-3 py-0.5 rounded-full">
+                    ด่าน ${order.id}
+                  </span>
+                  <i data-lucide="star" class="w-5 h-5 stroke-ink stroke-[2.4] ${isDone ? 'fill-yellow-400 text-yellow-400' : 'fill-none text-slate-600'}"></i>
+                </div>
+
+                <div class="w-full h-20 rounded-2xl bg-[#fcf9f2] border-2 border-slate-200 flex items-center justify-center p-2" aria-hidden="true">
+                  ${thumbIng.drawIcon()}
+                </div>
+
+                <div class="w-full text-sm sm:text-[15px] font-black text-slate-900 text-center leading-snug">
+                  ${order.title}
+                </div>
+
+                <div class="w-full flex items-center justify-between gap-2 pt-0.5">
+                  <span class="bg-white border-2 border-ink rounded-full px-3 py-0.5 text-xs font-extrabold text-slate-800">
+                    ${order.recipe.length} ขั้นตอน
+                  </span>
+                  <span class="w-8 h-8 rounded-full bg-green-500 text-white border-[2.5px] border-ink flex items-center justify-center shadow-comic-sm shrink-0">
+                    <i data-lucide="play" class="w-4 h-4 fill-white ml-0.5"></i>
+                  </span>
+                </div>
+                ${showStageFinger ? this.createPointingFingerBadge('stage-tutorial-finger') : ''}
+              `;
+
+                     card.addEventListener('click', () => {
+                        if (!state.hasSeenStagePointer) {
+                           state.hasSeenStagePointer = true;
+                           StorageService.save();
+                        }
+                        onPlayOrder(idx);
+                     });
+
+                     grid.appendChild(card);
+                  });
+
+                  this.refreshIcons();
+               },
+
+               applyAccessibilityClasses() {
+                  document.body.classList.toggle('hide-numbers', !state.a11y.trayNumbers);
+                  document.documentElement.style.setProperty('--sign-scale', state.a11y.largeSign ? '1.14' : '1');
+
+                  CONFIG.A11Y_TOGGLES.forEach(({ btnId, prop, bodyClass }) => {
+                     const active = Boolean(state.a11y[prop]);
+                     if (bodyClass) document.body.classList.toggle(bodyClass, active);
+                     const btn = document.getElementById(btnId);
+                     if (!btn) return;
+                     btn.setAttribute('aria-pressed', String(active));
+                     const pill = btn.querySelector('.tile-state-pill');
+                     if (pill) pill.textContent = active ? 'เปิด' : 'ปิด';
+                  });
+               },
+
+               openVictoryModal() {
+                  state.screen = 'victory';
+                  CelebrationFX.burst(true);
+                  DOM.el['victory-stars-row'].innerHTML = [1, 2, 3].map(() => `<i data-lucide="star" class="w-12 h-12 fill-yellow-400 text-yellow-400 stroke-ink stroke-[2.2]"></i>`).join('');
+                  this.refreshIcons();
+                  DOM.el['modal-victory'].classList.remove('hidden');
+                  SpeechEngine.speak('ยอดเยี่ยมมาก คุณเรียนรู้ครบทั้ง 5 บทเรียนแล้ว กินน้ำเปล่าดีต่อร่างกาย', state.a11y);
+               },
+            };
+
+            /* -----------------------------------------------------------------------
+             * 7. MAIN GAME CONTROLLER
+             * ----------------------------------------------------------------------- */
+            const GameController = {
+               handleSelectIngredient(ingredientId, sourceEl) {
+                  if (state.screen !== 'playing' || state.plateDeliveredLock) return;
+
+                  if (!state.hasSeenPlayPointer) {
+                     state.hasSeenPlayPointer = true;
+                     UIRenderer.clearTutorialPointers();
+                     StorageService.save();
+                  }
+
+                  const recipe = state.currentOrder.recipe;
+                  if (state.placedItems.length >= recipe.length) {
+                     AudioEngine.play('error', state.a11y);
+                     UIRenderer.showVisualCue('ถาดเต็มแล้ว กดปุ่มย้อนกลับหากต้องการเปลี่ยนรายการ', 'error');
+                     return;
+                  }
+
+                  const stepIdx = state.placedItems.length;
+                  const expectedId = recipe[stepIdx];
+                  const ing = INGREDIENTS[ingredientId];
+
+                  state.placedItems.push(ingredientId);
+                  UIRenderer.animateCardToTray(ingredientId, sourceEl);
+                  UIRenderer.renderPlateLayers();
+                  UIRenderer.renderSignboard();
+
+                  const tray = DOM.el['moving-plate-group'];
+                  if (tray) {
+                     tray.classList.remove('plate-pop');
+                     void tray.offsetWidth;
+                     tray.classList.add('plate-pop');
+                  }
+
+                  const allSoFarCorrect = state.placedItems.every((id, idx) => id === recipe[idx]);
+
+                  if (ingredientId === expectedId && allSoFarCorrect) {
+                     if (state.placedItems.length === recipe.length) {
+                        this.completeCurrentOrder();
+                     } else {
+                        AudioEngine.play('place', state.a11y);
+                        UIRenderer.setChefMood('happy');
+                        setTimeout(() => {
+                           if (!state.plateDeliveredLock) UIRenderer.setChefMood('idle');
+                        }, 600);
+                        UIRenderer.showVisualCue(`ถูกต้อง! "${ing.nameTh}" (${state.placedItems.length}/${recipe.length})`, 'success');
+                        SpeechEngine.speak(ing.nameTh, state.a11y);
+                     }
+                  } else {
+                     AudioEngine.play('error', state.a11y);
+                     UIRenderer.setChefMood('oops');
+                     const sign = DOM.el['recipe-signboard'];
+                     if (sign) {
+                        sign.classList.remove('sign-error-flash');
+                        void sign.offsetWidth;
+                        sign.classList.add('sign-error-flash');
+                     }
+                     UIRenderer.showVisualCue(`"${ing.nameTh}" ยังไม่ตรงลำดับบนป้าย กดปุ่มย้อนกลับเพื่อนำออก`, 'error');
+                     SpeechEngine.speak(`${ing.nameTh} ยังไม่ตรงลำดับ กดปุ่มย้อนกลับเพื่อนำออก`, state.a11y);
+                  }
+               },
+
+               completeCurrentOrder() {
+                  state.plateDeliveredLock = true;
+                  UIRenderer.updateUndoButton();
+                  AudioEngine.play('success', state.a11y);
+                  UIRenderer.setChefMood('happy');
+                  CelebrationFX.burst(false);
+
+                  if (!state.endlessMode && !state.completedOrderIds.includes(state.currentOrder.id)) {
+                     state.completedOrderIds.push(state.currentOrder.id);
+                  }
+                  state.completedOrdersCount += 1;
+                  state.starsEarned = Math.min(3, Math.ceil((state.completedOrderIds.length / ORDERS.length) * 3));
+                  UIRenderer.updateStarGauge();
+                  StorageService.save();
+
+                  const fact = state.currentOrder.factSummary;
+                  UIRenderer.showVisualCue(fact, 'success', 4800);
+                  SpeechEngine.speak(`ถูกต้อง! ${fact}`, state.a11y);
+
+                  ConveyorEngine.runDeliverySequence(() => {
+                     this.triggerScenePulse();
+                     if (!state.endlessMode && state.orderIndex + 1 >= ORDERS.length) {
+                        UIRenderer.openVictoryModal();
+                     } else if (state.endlessMode) {
+                        state.orderIndex += 1;
+                        state.currentOrder = createEndlessOrder(state.orderIndex + 1);
+                        this.resetPlateForOrder();
+                     } else {
+                        state.orderIndex += 1;
+                        state.currentOrder = ORDERS[state.orderIndex];
+                        this.resetPlateForOrder();
+                     }
+                  });
+               },
+
+               handleUndoLastItem() {
+                  if (state.screen !== 'playing' || state.plateDeliveredLock) return;
+                  if (state.placedItems.length > 0) {
+                     const removedId = state.placedItems.pop();
+                     const ing = INGREDIENTS[removedId];
+                     UIRenderer.renderPlateLayers();
+                     UIRenderer.renderSignboard();
+                     AudioEngine.play('undo', state.a11y);
+                     UIRenderer.showVisualCue(`นำ "${ing ? ing.nameTh : 'รายการ'}" ออกจากถาดแล้ว`, 'info');
+                     if (ing) SpeechEngine.speak(`นำ${ing.nameTh}ออก`, state.a11y);
+                  } else if (!state.endlessMode && state.orderIndex > 0) {
+                     state.orderIndex -= 1;
+                     state.currentOrder = ORDERS[state.orderIndex];
+                     AudioEngine.play('undo', state.a11y);
+                     this.triggerScenePulse();
+                     this.resetPlateForOrder();
+                  }
+               },
+
+               triggerScenePulse() {
+                  const app = DOM.el['game-app'];
+                  if (!app || state.a11y.focusMode) return;
+                  app.classList.add('opacity-70');
+                  setTimeout(() => app.classList.remove('opacity-70'), 220);
+               },
+
+               resetPlateForOrder() {
+                  ConveyorEngine.cancelDelivery();
+                  state.placedItems = [];
+                  state.plateDeliveredLock = false;
+                  state.currentBeltVelocity = 0;
+                  ConveyorEngine.setTrayX(CONFIG.INITIAL_TRAY_X);
+                  UIRenderer.renderPlateLayers();
+                  UIRenderer.renderSignboard();
+                  UIRenderer.updateStarGauge();
+                  UIRenderer.setChefMood('idle');
+
+                  const order = state.currentOrder;
+                  const stepNames = order.recipe.map((id) => INGREDIENTS[id].nameTh).join(' ตามด้วย ');
+                  UIRenderer.showVisualCue(`ด่านใหม่: ${order.title}`, 'info');
+                  SpeechEngine.speak(`ด่านที่ ${order.id} ${order.title} เรียง ${stepNames}`, state.a11y);
+
+                  if (!state.hasSeenPlayPointer && order.recipe.length > 0) {
+                     UIRenderer.showPlayTutorialFinger(order.recipe[0]);
+                  }
+               },
+
+               startOrder(index, endless = false) {
+                  state.endlessMode = endless;
+                  state.orderIndex = index;
+                  state.currentOrder = endless ? createEndlessOrder(1) : ORDERS[index];
+                  state.screen = 'playing';
+
+                  UIRenderer.clearTutorialPointers();
+                  DOM.el['modal-start'].classList.add('hidden');
+                  DOM.el['modal-victory'].classList.add('hidden');
+                  DOM.el['modal-settings'].classList.add('hidden');
+                  this.resetPlateForOrder();
+               },
+
+               refreshStartSelector() {
+                  UIRenderer.renderStageSelector((idx) => this.startOrder(idx, false));
+               },
+
+               openSettingsModal() {
+                  if (state.screen !== 'paused') state.screenBeforeSettings = state.screen;
+                  state.screen = 'paused';
+                  DOM.el['modal-settings'].classList.remove('hidden');
+                  AudioEngine.play('place', state.a11y);
+               },
+
+               closeSettingsModal() {
+                  DOM.el['modal-settings'].classList.add('hidden');
+                  state.screen = state.screenBeforeSettings;
+                  AudioEngine.play('place', state.a11y);
+               },
+
+               bindEvents() {
+                  DOM.el['btn-home'].addEventListener('click', () => {
+                     ConveyorEngine.cancelDelivery();
+                     UIRenderer.clearTutorialPointers();
+                     state.plateDeliveredLock = false;
+                     state.screen = 'start';
+                     const nextUnfinished = ORDERS.findIndex((o) => !state.completedOrderIds.includes(o.id));
+                     if (nextUnfinished !== -1) {
+                        state.orderIndex = nextUnfinished;
+                        state.currentOrder = ORDERS[nextUnfinished];
+                     }
+                     this.refreshStartSelector();
+                     DOM.el['modal-start'].classList.remove('hidden');
+                     AudioEngine.play('place', state.a11y);
+                  });
+
+                  DOM.el['btn-undo'].addEventListener('click', () => this.handleUndoLastItem());
+                  DOM.el['btn-speak-order'].addEventListener('click', () => {
+                     const order = state.currentOrder;
+                     const steps = order.recipe.map((id) => INGREDIENTS[id].nameTh).join(' ตามด้วย ');
+                     SpeechEngine.speak(`ด่านที่ ${order.id} ${order.title} เรียง ${steps}`, state.a11y);
+                  });
+
+                  DOM.el['btn-settings'].addEventListener('click', () => this.openSettingsModal());
+                  DOM.el['btn-close-settings'].addEventListener('click', () => this.closeSettingsModal());
+
+                  DOM.el['btn-replay-all'].addEventListener('click', () => {
+                     state.completedOrderIds = [];
+                     state.completedOrdersCount = 0;
+                     state.starsEarned = 0;
+                     StorageService.save();
+                     this.startOrder(0, false);
+                  });
+
+                  DOM.el['btn-endless-chef'].addEventListener('click', () => this.startOrder(0, true));
+
+                  // Speed Gauge & Settings Speed Chips
+                  document.querySelectorAll('.gauge-sector').forEach((sector) => {
+                     const chooseSpeed = () => {
+                        UIRenderer.setSpeedMode(sector.dataset.speedMode, true);
+                        sector.blur();
+                     };
+                     sector.addEventListener('click', chooseSpeed);
+                     sector.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                           e.preventDefault();
+                           chooseSpeed();
+                        }
+                     });
+                  });
+
+                  DOM.el['btn-belt-toggle'].addEventListener('click', () => {
+                     if (state.speedMode === 'manual') {
+                        UIRenderer.setSpeedMode('normal', true);
+                        return;
+                     }
+                     state.beltPaused = !state.beltPaused;
+                     UIRenderer.updateBeltToggleUI();
+                     AudioEngine.play('place', state.a11y);
+                     UIRenderer.showVisualCue(state.beltPaused ? 'หยุดสายพานชั่วคราว' : 'เดินสายพานต่อ', 'info');
+                  });
+
+                  document.querySelectorAll('.speed-chip').forEach((chip) => {
+                     chip.addEventListener('click', () => UIRenderer.setSpeedMode(chip.dataset.speedMode, true));
+                  });
+
+                  // 8 Accessibility Toggles
+                  CONFIG.A11Y_TOGGLES.forEach(({ btnId, prop }) => {
+                     const btn = document.getElementById(btnId);
+                     if (!btn) return;
+                     btn.addEventListener('click', () => {
+                        state.a11y[prop] = !state.a11y[prop];
+                        UIRenderer.applyAccessibilityClasses();
+                        StorageService.save();
+                        AudioEngine.play('place', state.a11y);
+                     });
+                  });
+
+                  // Keyboard Shortcuts (1-9, Backspace, Spacebar, Escape)
+                  window.addEventListener('keydown', (e) => {
+                     if (e.key === 'Escape' && !DOM.el['modal-settings'].classList.contains('hidden')) {
+                        this.closeSettingsModal();
+                        return;
+                     }
+                     if (state.screen !== 'playing') return;
+
+                     if (e.key >= '1' && e.key <= '9') {
+                        const item = INGREDIENT_BY_KEY[Number(e.key)];
+                        if (item) {
+                           e.preventDefault();
+                           this.handleSelectIngredient(item.id, document.getElementById(`tray-${item.id}`));
+                        }
+                     } else if (e.key === 'Backspace') {
+                        e.preventDefault();
+                        this.handleUndoLastItem();
+                     } else if (e.code === 'Space' && document.activeElement?.tagName !== 'BUTTON') {
+                        e.preventDefault();
+                        DOM.el['btn-belt-toggle'].click();
+                     }
+                  });
+               },
+
+               init() {
+                  DOM.init();
+                  StorageService.load();
+
+                  const nextUnfinished = ORDERS.findIndex((o) => !state.completedOrderIds.includes(o.id));
+                  if (nextUnfinished !== -1) {
+                     state.orderIndex = nextUnfinished;
+                     state.currentOrder = ORDERS[nextUnfinished];
+                  }
+
+                  UIRenderer.initMascots();
+                  UIRenderer.applyAccessibilityClasses();
+                  UIRenderer.setSpeedMode(state.speedMode, false);
+                  UIRenderer.buildPrepTrays((id, el) => this.handleSelectIngredient(id, el));
+                  this.refreshStartSelector();
+                  UIRenderer.renderSignboard();
+                  UIRenderer.renderPlateLayers();
+                  UIRenderer.updateStarGauge();
+                  UIRenderer.refreshIcons();
+                  this.bindEvents();
+                  ConveyorEngine.startLoop();
+               },
+            };
+
+            if (document.readyState === 'loading') {
+               window.addEventListener('DOMContentLoaded', () => GameController.init());
+            } else {
+               GameController.init();
+            }
+         })();
+      </script>
+   
+    <!-- AIM hub back link -->
+    <a data-aim-back-link aria-label="กลับลานเกม" href="../../index.html" style="position:fixed;top:8px;left:8px;z-index:2147483000;display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;background:rgba(15,23,42,.34);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-radius:50%;border:1px solid rgba(255,255,255,.4);box-shadow:0 2px 12px rgba(0,0,0,.22);color:#fff;text-decoration:none"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="width:16px;height:16px;filter:drop-shadow(0 1px 2px rgba(0,0,0,.45))"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/><path d="M9.5 21v-6h5v6"/></svg></a>
+</body>
+</html>

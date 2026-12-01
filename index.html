@@ -655,7 +655,7 @@
                   </div>
                   <span class="font-prompt font-bold text-sm text-slate-700 truncate">เปิดเกมในแท็บใหม่</span>
                </div>
-               <input type="checkbox" id="newTabToggle" checked onchange="toggleNewTab(this.checked)" class="w-5 h-5 accent-indigo-600 rounded cursor-pointer shrink-0" />
+               <input type="checkbox" id="newTabToggle" onchange="toggleNewTab(this.checked)" class="w-5 h-5 accent-indigo-600 rounded cursor-pointer shrink-0" />
             </label>
 
             <!-- Reset Progress Action (Safe 2-step inline confirmation) -->
@@ -1577,7 +1577,7 @@
          let favorites = safeGetJSON('aim_favorites', []);
          let playedGames = safeGetJSON('aim_played_games', []);
          let soundEnabled = true;
-         let openInNewTab = true;
+         let openInNewTab = false;
          let resetConfirmArmed = false;
          let resetConfirmTimer = null;
 
